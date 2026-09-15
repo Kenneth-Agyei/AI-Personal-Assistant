@@ -4,7 +4,7 @@ import cors from "cors";
 import helmet from "helmet";
 import { createRoutes } from "./routes";
 import { errorHandler } from "./middleware/errorHandler";
-import { connect, ensureUserTable } from "@ai-personal-assistant/db";
+import { ensureTables } from "@ai-personal-assistant/db";
 
 const app = express();
 const PORT = process.env.PORT ?? 3000;
@@ -16,8 +16,7 @@ app.use(express.json());
 app.use("/", createRoutes());
 app.use(errorHandler);
 
-connect()
-  .then(() => ensureUserTable())
+ensureTables()
   .then(() => {
     app.listen(PORT, () => {
       console.log(`API server running on port ${PORT}`);

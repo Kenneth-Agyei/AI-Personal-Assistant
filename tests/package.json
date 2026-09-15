@@ -7,7 +7,8 @@
     "test:coverage": "jest --coverage"
   },
   "dependencies": {
-    "@ai-personal-assistant/shared": "*"
+    "@ai-personal-assistant/shared": "*",
+    "@ai-personal-assistant/ai": "*"
   },
   "devDependencies": {
     "@types/jest": "^29.5.12",

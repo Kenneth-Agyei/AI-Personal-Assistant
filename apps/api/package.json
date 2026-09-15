@@ -13,6 +13,7 @@
   "dependencies": {
     "@ai-personal-assistant/auth": "*",
     "@ai-personal-assistant/db": "*",
+    "@ai-personal-assistant/ai": "*",
     "@ai-personal-assistant/shared": "*",
     "express": "^4.19.2",
     "cors": "^2.8.5",
