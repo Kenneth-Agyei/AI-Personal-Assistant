@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@ai-personal-assistant/auth": "*",
     "@ai-personal-assistant/db": "*",
     "@ai-personal-assistant/shared": "*",
     "express": "^4.19.2",

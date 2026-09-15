@@ -10,7 +10,7 @@ A secure, modular, proactive AI Personal Assistant with memory, tools, agents, p
 Modular monolith first, with clear boundaries. Central orchestrator, AI gateway, memory, tool gateway, policy engine, automation engine, notifications, integrations, audit and verification.
 
 ## Current Status
-SPRINT 1 COMPLETE — Foundation established. Error handling middleware, shared error/logging types, database connection/migration foundation, environment validation fix, expanded tests, and API integration completed.
+SPRINT 2 COMPLETE — Authentication, sessions, user/profile foundation, authorization middleware and secure account settings implemented.
 
 ## Source of Truth
 The numbered documents in /docs are the detailed specifications. Existing source code is authoritative for implementation state.
@@ -30,11 +30,12 @@ The numbered documents in /docs are the detailed specifications. Existing source
 12. Keep documentation synchronized with implementation.
 
 ## Current Sprint
-Sprint 1 — Foundation. **COMPLETE.**
+Sprint 2 — Authentication. **COMPLETE.**
 
 ## Completed
 - Sprint 0 completed (docs, monorepo, TypeScript, lint/format, CI, health endpoint, env validation).
-- Sprint 1: error-handling middleware (`apps/api/src/middleware/errorHandler.ts`), shared error/logging types (`packages/shared/src/index.ts`), database connection/migration foundation (`packages/db/src/index.ts`), environment validation fix (`scripts/validate-env.ts`), expanded tests (`tests/src/index.test.ts`), API integration (`apps/api/src/index.ts`).
+- Sprint 1: error-handling middleware, shared error/logging types, database connection/migration foundation, environment validation fix, expanded tests, API integration.
+- Sprint 2: auth service (bcrypt + JWT), auth middleware, /auth/register, /auth/login, /profile GET/PATCH/PATCH password, user table in DB, auth tests.
 
 ## Next
-Sprint 2 — Authentication, authorization, core API endpoints, and database migrations.
+Sprint 3 — Conversations, memory, and core AI assistant endpoints.

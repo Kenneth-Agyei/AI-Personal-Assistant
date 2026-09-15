@@ -9,6 +9,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ai-personal-assistant/shared": "*"
+    "@ai-personal-assistant/shared": "*",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/jsonwebtoken": "^9.0.6"
   }
 }
