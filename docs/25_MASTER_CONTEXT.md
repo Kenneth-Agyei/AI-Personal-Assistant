@@ -10,7 +10,7 @@ A secure, modular, proactive AI Personal Assistant with memory, tools, agents, p
 Modular monolith first, with clear boundaries. Central orchestrator, AI gateway, memory, tool gateway, policy engine, automation engine, notifications, integrations, audit and verification.
 
 ## Current Status
-SPRINT 1 COMPLETE — Foundation established. Error handling middleware, shared error/logging types, database connection/migration foundation, environment validation fix, expanded tests, and API integration completed.
+SPRINT 3 COMPLETE — AI core implemented with provider-agnostic AI gateway, conversations, messages, streaming responses, model configuration and structured tool-call contracts.
 
 ## Source of Truth
 The numbered documents in /docs are the detailed specifications. Existing source code is authoritative for implementation state.
@@ -30,11 +30,19 @@ The numbered documents in /docs are the detailed specifications. Existing source
 12. Keep documentation synchronized with implementation.
 
 ## Current Sprint
-Sprint 1 — Foundation. **COMPLETE.**
+Sprint 3 — AI Core. **COMPLETE.**
 
 ## Completed
 - Sprint 0 completed (docs, monorepo, TypeScript, lint/format, CI, health endpoint, env validation).
 - Sprint 1: error-handling middleware (`apps/api/src/middleware/errorHandler.ts`), shared error/logging types (`packages/shared/src/index.ts`), database connection/migration foundation (`packages/db/src/index.ts`), environment validation fix (`scripts/validate-env.ts`), expanded tests (`tests/src/index.test.ts`), API integration (`apps/api/src/index.ts`).
+- Sprint 2: auth service (`packages/auth/src/index.ts`), auth middleware (`apps/api/src/middleware/auth.ts`), `/auth/register`, `/auth/login`, `/profile` GET/PATCH/PATCH password, user table in DB, auth tests (`tests/src/auth.test.ts`).
+- Sprint 3: AI gateway (`packages/ai/src/index.ts`), `/assistant/chat` SSE streaming, `/conversations` CRUD, `/models` config, conversations/messages/model_config DB tables, AI and conversation tests (`tests/src/ai.test.ts`, `tests/src/conversations.test.ts`).
 
 ## Next
-Sprint 2 — Authentication, authorization, core API endpoints, and database migrations.
+Sprint 4 — Memory system, knowledge graph, and semantic retrieval.
+
+## Next Sprint Prerequisites
+- Confirm Sprint 4 scope (memory, knowledge graph, semantic retrieval)
+- Database migration strategy finalized
+- Redis setup for caching
+- Integration tests with test database
