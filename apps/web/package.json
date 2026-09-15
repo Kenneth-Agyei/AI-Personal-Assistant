@@ -1,0 +1,15 @@
+{
+  "name": "@ai-personal-assistant/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Next.js setup pending — Sprint 1'",
+    "build": "echo 'Next.js build pending'",
+    "start": "echo 'Next.js start pending'",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-personal-assistant/shared": "*"
+  },
+  "devDependencies": {}
+}

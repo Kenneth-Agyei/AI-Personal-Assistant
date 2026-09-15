@@ -1,1 +1,36 @@
-.aider*
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.next/
+.out/
+
+# Environment files (never commit real env files)
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# OS-specific
+.DS_Store

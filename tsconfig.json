@@ -1,0 +1,18 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./apps/api" },
+    { "path": "./apps/web" },
+    { "path": "./apps/mobile" },
+    { "path": "./packages/shared" },
+    { "path": "./packages/ai" },
+    { "path": "./packages/auth" },
+    { "path": "./packages/db" },
+    { "path": "./packages/memory" },
+    { "path": "./packages/tools" },
+    { "path": "./packages/notifications" },
+    { "path": "./packages/security" },
+    { "path": "./packages/ui" },
+    { "path": "./tests" }
+  ]
+}

@@ -1,0 +1,12 @@
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js >= 20
+- npm >= 10
+- PostgreSQL >= 15
+- Redis >= 7
+
+### Setup
+
