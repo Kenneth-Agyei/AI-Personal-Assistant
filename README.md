@@ -1,10 +1,13 @@
-# AI Personal Assistant
+# UI/UX Design Documentation
 
-A secure, modular, proactive AI Personal Assistant with memory, tools, agents, productivity, communication, research, learning, developer, automation, voice and multi-device capabilities.
+This directory contains the design foundation for the AI Personal Assistant.
 
-## Architecture
+## Contents
+- UI_UX_ARCHITECTURE.md — Principles, patterns, states, and AI-native interactions
+- INFORMATION_ARCHITECTURE.md — Navigation areas, hierarchy, and user flows
+- DESIGN_SYSTEM.md — Typography, spacing, components, and accessibility
+- WIREFRAME_SPECIFICATION.md — Wireframe definitions for Figma
+- FIGMA_IMPLEMENTATION_GUIDE.md — Figma structure and handoff guidance
 
-Modular monolith first, with clear boundaries. Central orchestrator, AI gateway, memory, tool gateway, policy engine, automation engine, notifications, integrations, audit and verification.
-
-## Monorepo Structure
-
+## Status
+Design documentation phase complete. Implementation pending Sprint 4+.
