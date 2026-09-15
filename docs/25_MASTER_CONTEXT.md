@@ -10,7 +10,7 @@ A secure, modular, proactive AI Personal Assistant with memory, tools, agents, p
 Modular monolith first, with clear boundaries. Central orchestrator, AI gateway, memory, tool gateway, policy engine, automation engine, notifications, integrations, audit and verification.
 
 ## Current Status
-SPRINT 0 COMPLETE — Repository foundation established. Monorepo structure initialized with TypeScript, linting, formatting, test infrastructure, environment validation, CI, and health-check endpoint.
+SPRINT 1 COMPLETE — Foundation established. Error handling middleware, shared error/logging types, database connection/migration foundation, environment validation fix, expanded tests, and API integration completed.
 
 ## Source of Truth
 The numbered documents in /docs are the detailed specifications. Existing source code is authoritative for implementation state.
@@ -30,19 +30,11 @@ The numbered documents in /docs are the detailed specifications. Existing source
 12. Keep documentation synchronized with implementation.
 
 ## Current Sprint
-Sprint 0 — Documentation and repository foundation. **COMPLETE.**
+Sprint 1 — Foundation. **COMPLETE.**
 
 ## Completed
-- Documentation package generated.
-- Monorepo structure created: apps/api, apps/web, apps/mobile, packages/shared, packages/ai, packages/auth, packages/db, packages/memory, packages/tools, packages/notifications, packages/security, packages/ui.
-- TypeScript strict mode configured with project references.
-- ESLint + Prettier configured.
-- Jest test infrastructure with coverage thresholds (0% at scaffold, to be raised as features are implemented).
-- Environment validation script created.
-- .env.example created with all required variable names (no real credentials).
-- Health-check endpoint: GET /health on apps/api.
-- CI/CD workflow created (typecheck, lint, format, test, env-validate).
-- README and developer setup instructions created.
+- Sprint 0 completed (docs, monorepo, TypeScript, lint/format, CI, health endpoint, env validation).
+- Sprint 1: error-handling middleware (`apps/api/src/middleware/errorHandler.ts`), shared error/logging types (`packages/shared/src/index.ts`), database connection/migration foundation (`packages/db/src/index.ts`), environment validation fix (`scripts/validate-env.ts`), expanded tests (`tests/src/index.test.ts`), API integration (`apps/api/src/index.ts`).
 
 ## Next
-Sprint 1 — Implement core API server, authentication, and database layer.
+Sprint 2 — Authentication, authorization, core API endpoints, and database migrations.

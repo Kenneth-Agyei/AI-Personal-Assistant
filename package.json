@@ -17,9 +17,13 @@
     "clean": "rm -rf node_modules && rm -rf apps/*/node_modules && rm -rf packages/*/node_modules && rm -rf apps/*/dist && rm -rf packages/*/dist && rm -rf tests/node_modules && rm -rf tests/dist",
     "validate:env": "ts-node -e \"require('./scripts/validate-env')\""
   },
+  "dependencies": {
+    "pg": "^8.11.0"
+  },
   "devDependencies": {
     "@types/jest": "^29.5.12",
     "@types/node": "^20.14.10",
+    "@types/pg": "^8.10.9",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
     "eslint": "^8.57.0",
