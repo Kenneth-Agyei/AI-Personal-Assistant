@@ -5,6 +5,8 @@ import { profileRoutes } from "./profile";
 import { assistantRoutes } from "./assistant";
 import { conversationRoutes } from "./conversations";
 import { modelRoutes } from "./models";
+import { memoryRoutes } from "./memory";
+import { productivityRoutes } from "./productivity";
 
 export function createRoutes(): Router {
   const router = Router();
@@ -14,5 +16,7 @@ export function createRoutes(): Router {
   router.use("/assistant", assistantRoutes);
   router.use("/conversations", conversationRoutes);
   router.use("/models", modelRoutes);
+  router.use("/memory", memoryRoutes);
+  router.use("/productivity", productivityRoutes);
   return router;
 }

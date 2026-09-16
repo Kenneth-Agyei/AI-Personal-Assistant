@@ -6,7 +6,6 @@ Before every sprint:
 1. Read MASTER_CONTEXT.md and all sprint-relevant documents.
 2. Inspect the entire existing implementation relevant to the sprint.
 3. Identify existing patterns, dependencies, APIs and tests.
-4. Do not create parallel/disconnected implementations.
 
 During implementation:
 - Preserve working code.

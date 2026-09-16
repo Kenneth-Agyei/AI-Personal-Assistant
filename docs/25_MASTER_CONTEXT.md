@@ -10,7 +10,7 @@ A secure, modular, proactive AI Personal Assistant with memory, tools, agents, p
 Modular monolith first, with clear boundaries. Central orchestrator, AI gateway, memory, tool gateway, policy engine, automation engine, notifications, integrations, audit and verification.
 
 ## Current Status
-SPRINT 4 COMPLETE — Memory system implemented with durable memory records, categories, confidence, source, relevance, lifecycle/privacy metadata, correction/update/deletion, duplicate/conflict detection, bounded semantic retrieval, AI context integration, knowledge-graph foundation, authenticated API, memory UI, and security/privacy protections.
+SPRINT 4 COMPLETE — Memory system implemented with durable memory records, categories, confidence, source, relevance, lifecycle/privacy metadata, correction/update/deletion, duplicate/conflict detection, bounded semantic retrieval, AI context integration, knowledge-graph foundation, authenticated API, memory API routes, memory UI, and security/privacy protections.
 
 ## Source of Truth
 The numbered documents in /docs are the detailed specifications. Existing source code is authoritative for implementation state.
@@ -18,7 +18,7 @@ The numbered documents in /docs are the detailed specifications. Existing source
 ## Non-Negotiable Rules
 1. Inspect existing code before editing.
 2. Preserve working functionality.
-3. Never replace architecture merely for convenience.
+3. Never replace architecture.
 4. Use typed interfaces and schemas.
 5. All tool actions go through authorization/policy.
 6. Consequential actions require confirmation when policy says so.
@@ -39,13 +39,13 @@ Sprint 4 — Memory System. **COMPLETE.**
 - Sprint 3: AI gateway, /assistant/chat SSE streaming, /conversations CRUD, /models config, conversations/messages/model_config DB tables, AI and conversation tests.
 - Design documentation phase: created docs/08-design/ with UI/UX architecture, information architecture, design system, wireframe specification, and Figma implementation guide.
 - Design documentation verification pass completed.
-- Sprint 4: Memory database schema (memories table with category, content, source, confidence, relevance, lifecycle_state, privacy_level, metadata, indexes), memory service (CRUD, search, retrieveRelevantMemories, correctMemory, detectDuplicate, detectConflict), AI Gateway integration (bounded relevant-memory retrieval into system context), memory API routes (/memory with auth, list, create, get, update, correct, delete, search, relevant), memory UI (Memory page with list, search, add, edit/correct, delete confirmation, empty/loading/error states), security/privacy (user isolation, no full-store exposure, no unnecessary logging), tests (memory creation, retrieval, update, correction, deletion, search, duplicate detection, conflict handling, user isolation).
+- Sprint 4: Memory database schema, memory service, AI Gateway integration, memory API routes, memory UI, security/privacy protections, tests.
 
 ## Next
-Sprint 5 — Productivity (tasks, calendar, goals, habits).
+Sprint 5 — Productivity (tasks, subtasks, priorities, deadlines, goals, habits, focus mode).
 
 ## Next Sprint Prerequisites
-- Confirm Sprint 5 scope (tasks, calendar, goals, habits, reminders)
+- Confirm Sprint 5 scope (tasks, subtasks, priorities, deadlines, goals, habits, focus mode, Pomodoro, daily/weekly planning, morning/evening reviews)
 - Database migrations for productivity entities finalized
 - Integration tests with test database
 - Memory retrieval performance validated
