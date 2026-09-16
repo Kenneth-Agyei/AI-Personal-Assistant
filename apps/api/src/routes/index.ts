@@ -7,6 +7,7 @@ import { conversationRoutes } from "./conversations";
 import { modelRoutes } from "./models";
 import { memoryRoutes } from "./memory";
 import { productivityRoutes } from "./productivity";
+import { calendarRoutes } from "./calendar";
 
 export function createRoutes(): Router {
   const router = Router();
@@ -18,5 +19,6 @@ export function createRoutes(): Router {
   router.use("/models", modelRoutes);
   router.use("/memory", memoryRoutes);
   router.use("/productivity", productivityRoutes);
+  router.use("/calendar", calendarRoutes);
   return router;
 }

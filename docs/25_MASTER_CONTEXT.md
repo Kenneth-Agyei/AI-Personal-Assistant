@@ -10,7 +10,7 @@ A secure, modular, proactive AI Personal Assistant with memory, tools, agents, p
 Modular monolith first, with clear boundaries. Central orchestrator, AI gateway, memory, tool gateway, policy engine, automation engine, notifications, integrations, audit and verification.
 
 ## Current Status
-SPRINT 5 COMPLETE — Productivity system implemented with tasks, goals, habits, priorities, deadlines, focus mode support, database schema, service layer, API routes, basic UI integration, and tests.
+SPRINT 6 COMPLETE — Calendar system implemented with calendar connections, event CRUD, availability/conflict detection, reminders, database schema, service layer, API routes, and tests.
 
 ## Source of Truth
 The numbered documents in /docs are the detailed specifications. Existing source code is authoritative for implementation state.
@@ -30,7 +30,7 @@ The numbered documents in /docs are the detailed specifications. Existing source
 12. Keep documentation synchronized with implementation.
 
 ## Current Sprint
-Sprint 5 — Productivity. **COMPLETE.**
+Sprint 6 — Calendar. **COMPLETE.**
 
 ## Completed
 - Sprint 0 completed (docs, monorepo, TypeScript, lint/format, CI, health endpoint, env validation).
@@ -40,13 +40,14 @@ Sprint 5 — Productivity. **COMPLETE.**
 - Design documentation phase: created docs/08-design/ with UI/UX architecture, information architecture, design system, wireframe specification, and Figma implementation guide.
 - Design documentation verification pass completed.
 - Sprint 4: Memory database schema, memory service, AI Gateway integration, memory API routes, memory UI, security/privacy protections, tests.
-- Sprint 5: Productivity database schema (tasks, goals, habits with user ownership, priorities, deadlines, status, progress, frequency, streak), productivity service (CRUD for tasks/goals/habits), productivity API routes (/productivity/tasks, /goals, /habits with auth), productivity tests (creation, retrieval, update, deletion for all three entities).
+- Sprint 5: Productivity database schema (tasks, goals, habits with user ownership, priorities, deadlines, status, progress, frequency, streak), productivity service (CRUD for tasks/goals/habits), productivity API routes (/productivity/tasks, /goals, /habits with auth), productivity tests.
+- Sprint 6: Calendar database schema (calendar_connections, calendar_events, reminders with user ownership, conflict detection), calendar service (event/reminder CRUD, conflict check), calendar API routes (/calendar/events, /reminders with auth), calendar tests.
 
 ## Next
-Sprint 6 — Communication / Calendar (if defined).
+Sprint 7 — Communication / Messaging (if defined).
 
 ## Next Sprint Prerequisites
-- Confirm Sprint 6 scope
-- Integration tests with productivity entities
-- Performance validation for productivity queries
-- UI refinement for productivity screens
+- Confirm Sprint 7 scope
+- Integration tests with calendar entities
+- Performance validation for calendar queries
+- UI refinement for calendar screens

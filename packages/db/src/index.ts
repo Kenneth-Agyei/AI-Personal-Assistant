@@ -139,6 +139,52 @@ export async function ensureTables(): Promise<void> {
   `);
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_habits_user_id ON habits(user_id);`);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS calendar_connections (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      provider TEXT NOT NULL DEFAULT 'google',
+      account_email TEXT,
+      access_token_encrypted TEXT,
+      refresh_token_encrypted TEXT,
+      status TEXT NOT NULL DEFAULT 'connected',
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+  await pool.query(`CREATE INDEX IF NOT EXISTS idx_calendar_connections_user_id ON calendar_connections(user_id);`);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS calendar_events (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      connection_id UUID REFERENCES calendar_connections(id) ON DELETE SET NULL,
+      title TEXT NOT NULL,
+      description TEXT,
+      start_time TIMESTAMPTZ NOT NULL,
+      end_time TIMESTAMPTZ NOT NULL,
+      location TEXT,
+      status TEXT NOT NULL DEFAULT 'confirmed',
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+  await pool.query(`CREATE INDEX IF NOT EXISTS idx_calendar_events_user_id ON calendar_events(user_id);`);
+  await pool.query(`CREATE INDEX IF NOT EXISTS idx_calendar_events_start ON calendar_events(start_time);`);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS reminders (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      title TEXT NOT NULL,
+      reminder_time TIMESTAMPTZ NOT NULL,
+      completed BOOLEAN NOT NULL DEFAULT false,
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `);
+  await pool.query(`CREATE INDEX IF NOT EXISTS idx_reminders_user_id ON reminders(user_id);`);
+
   console.log("All tables ensured");
 }
 
