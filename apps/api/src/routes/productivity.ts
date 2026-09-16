@@ -76,7 +76,7 @@ router.post("/goals", authMiddleware, async (req, res) => {
     res.status(201).json(goal);
   } catch (e) {
     console.error("Create goal error:", e);
-    res.status(500).json({ error: "Internal server error" );
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -89,7 +89,7 @@ router.put("/goals/:id", authMiddleware, async (req, res) => {
     res.json(goal);
   } catch (e) {
     console.error("Update goal error:", e);
-    res.status(500).json({ error: "Internal server error" );
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -102,7 +102,7 @@ router.delete("/goals/:id", authMiddleware, async (req, res) => {
     res.status(204).send();
   } catch (e) {
     console.error("Delete goal error:", e);
-    res.status(500).json({ error: "Internal server error" );
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -113,7 +113,7 @@ router.get("/habits", authMiddleware, async (req, res) => {
     res.json(await service.getHabits(userId));
   } catch (e) {
     console.error("Habits error:", e);
-    res.status(500).json({ error: "Internal server error" );
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -125,7 +125,7 @@ router.post("/habits", authMiddleware, async (req, res) => {
     res.status(201).json(habit);
   } catch (e) {
     console.error("Create habit error:", e);
-    res.status(500).json({ error: "Internal server error" );
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -138,7 +138,7 @@ router.put("/habits/:id", authMiddleware, async (req, res) => {
     res.json(habit);
   } catch (e) {
     console.error("Update habit error:", e);
-    res.status(500).json({ error: "Internal server error" );
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
@@ -151,7 +151,7 @@ router.delete("/habits/:id", authMiddleware, async (req, res) => {
     res.status(204).send();
   } catch (e) {
     console.error("Delete habit error:", e);
-    res.status(500).json({ error: "Internal server error" );
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
