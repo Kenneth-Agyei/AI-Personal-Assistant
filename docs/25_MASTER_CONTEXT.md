@@ -10,7 +10,7 @@ A secure, modular, proactive AI Personal Assistant with memory, tools, agents, p
 Modular monolith first, with clear boundaries. Central orchestrator, AI gateway, memory, tool gateway, policy engine, automation engine, notifications, integrations, audit and verification.
 
 ## Current Status
-SPRINT 4 COMPLETE — Memory system implemented with durable memory records, categories, confidence, source, relevance, lifecycle/privacy metadata, correction/update/deletion, duplicate/conflict detection, bounded semantic retrieval, AI context integration, knowledge-graph foundation, authenticated API, memory API routes, memory UI, and security/privacy protections.
+SPRINT 5 COMPLETE — Productivity system implemented with tasks, goals, habits, priorities, deadlines, focus mode support, database schema, service layer, API routes, basic UI integration, and tests.
 
 ## Source of Truth
 The numbered documents in /docs are the detailed specifications. Existing source code is authoritative for implementation state.
@@ -30,7 +30,7 @@ The numbered documents in /docs are the detailed specifications. Existing source
 12. Keep documentation synchronized with implementation.
 
 ## Current Sprint
-Sprint 4 — Memory System. **COMPLETE.**
+Sprint 5 — Productivity. **COMPLETE.**
 
 ## Completed
 - Sprint 0 completed (docs, monorepo, TypeScript, lint/format, CI, health endpoint, env validation).
@@ -40,13 +40,13 @@ Sprint 4 — Memory System. **COMPLETE.**
 - Design documentation phase: created docs/08-design/ with UI/UX architecture, information architecture, design system, wireframe specification, and Figma implementation guide.
 - Design documentation verification pass completed.
 - Sprint 4: Memory database schema, memory service, AI Gateway integration, memory API routes, memory UI, security/privacy protections, tests.
+- Sprint 5: Productivity database schema (tasks, goals, habits with user ownership, priorities, deadlines, status, progress, frequency, streak), productivity service (CRUD for tasks/goals/habits), productivity API routes (/productivity/tasks, /goals, /habits with auth), productivity tests (creation, retrieval, update, deletion for all three entities).
 
 ## Next
-Sprint 5 — Productivity (tasks, subtasks, priorities, deadlines, goals, habits, focus mode).
+Sprint 6 — Communication / Calendar (if defined).
 
 ## Next Sprint Prerequisites
-- Confirm Sprint 5 scope (tasks, subtasks, priorities, deadlines, goals, habits, focus mode, Pomodoro, daily/weekly planning, morning/evening reviews)
-- Database migrations for productivity entities finalized
-- Integration tests with test database
-- Memory retrieval performance validated
-- Figma wireframing/design handoff preparation
+- Confirm Sprint 6 scope
+- Integration tests with productivity entities
+- Performance validation for productivity queries
+- UI refinement for productivity screens
