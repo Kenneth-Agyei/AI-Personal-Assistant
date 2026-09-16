@@ -35,6 +35,7 @@
 - Composite components: `Card/Task`, `Message/AI`
 - States: `Hover`, `Pressed`, `Disabled`, `Loading`, `Error`
 - Sizes: `Small`, `Medium`, `Large`
+- Variants: property-value pairs (e.g., `Button/Primary/Small`)
 
 ## Desktop/Mobile Organization
 - Separate pages or frames for desktop and mobile
@@ -57,6 +58,9 @@
 - Feedback: toasts, modals, skeletons
 - AI-specific: message bubbles, tool cards, streaming indicators
 - Status: badges, progress, empty states
+- Command interface: palette, search results
+- Voice input: recording controls, waveform
+- Charts and data visualization
 
 ## Design Tokens
 - Colors: primary, secondary, semantic, neutral
@@ -66,12 +70,15 @@
 - Border radii
 - Motion/duration
 - Breakpoints
+- Z-index layers
+- Icon sizes and styles
 
 ## Prototype/User-Flow Organization
 - Map major user flows
 - Connect frames with interactions
 - Annotate decision points
 - Include error/empty/loading states in flows
+- Document all 10 key user flows
 
 ## Developer Handoff Principles
 - Clear component specs
@@ -81,3 +88,22 @@
 - Responsive behavior notes
 - AI interaction patterns documented
 - Exportable assets defined
+
+## Accessibility Considerations
+- Minimum touch target sizes (44x44pt mobile, 24x24px desktop)
+- Color contrast ratios (WCAG AA minimum)
+- Focus management indicators
+- Screen reader annotations for dynamic content
+- Reduced motion support
+- Keyboard navigation flow documentation
+- ARIA labels for interactive elements
+- Semantic structure annotations
+
+## Responsive Behavior
+- Breakpoint-specific frame variants
+- Layout shift documentation
+- Navigation transformation notes
+- Typography scaling rules
+- Component behavior changes per breakpoint
+- Touch vs mouse interaction differences
+- Safe area insets for mobile

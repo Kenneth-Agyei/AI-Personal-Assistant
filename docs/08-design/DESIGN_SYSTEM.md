@@ -38,6 +38,15 @@ DESIGN DECISION REQUIRED:
 - Validation states
 - Helper text
 
+## Forms
+- Form layout and grouping
+- Field sets and legends
+- Form-level validation
+- Inline vs summary error display
+- Saving state (dirty checks, auto-save indicators)
+- Multi-step form progress
+- Form wizard patterns
+
 ## Cards
 - Container styling
 - Elevation
@@ -107,12 +116,82 @@ DESIGN DECISION REQUIRED:
 - Research summaries
 - File analysis results
 
+## Progress Indicators
+- Linear progress bars
+- Circular progress for goals
+- Step indicators for multi-step processes
+- Percentage displays
+- Milestone progress tracking
+- Completion rings for habits and learning
+
 ## Loading/Skeleton States
 - Text skeletons
 - Card skeletons
 - Table skeletons
 - Inline loading spinners
 - Progress indicators
+
+## Empty States
+- Helpful empty illustrations/messages
+- Suggested next actions
+- Contextual guidance
+- Empty list states for all major modules
+- Empty search results
+- Empty notification states
+
+## Error States
+- Clear error messages
+- Recovery suggestions
+- Retry actions
+- Graceful degradation
+- Logged errors visible in audit where appropriate
+- Inline field errors
+- Form-level error summaries
+- Network error handling UI
+- Permission denied states
+
+## Success States
+- Confirmation feedback
+- Summary of completed actions
+- Link to related items
+- Option to undo where applicable
+- Success toasts
+- Achievement celebrations for goals/habits
+
+## Confirmation States
+- Explicit confirmation for consequential actions
+- Two-step confirmation for high-impact actions
+- Cancel and confirm button placement
+- Confirmation message clarity
+- Destructive action warnings
+- Undo/rollback confirmation
+
+## Approval UI
+- Approval queue list
+- Context panel for each approval
+- Approve/reject/simulate buttons
+- Approval history
+- Pending indicator badges
+- Approval chain visualization
+- Simulation mode indicators
+
+## Charts & Data Visualization
+- Bar charts for expenses and budgets
+- Line charts for trends
+- Pie/donut charts for categories
+- Progress rings for goals
+- Calendar heatmaps
+- Activity timelines
+- Minimalist, consistent chart styling
+- Responsive chart sizing
+
+## Voice Input
+- Voice recording UI
+- Audio waveform visualization
+- Listening state indicator
+- Voice-to-text feedback
+- Microphone permissions handling
+- Voice input fallback to text
 
 ## Accessibility Requirements
 - Minimum touch target sizes
@@ -121,6 +200,8 @@ DESIGN DECISION REQUIRED:
 - Screen reader announcements for AI streaming
 - Reduced motion support
 - Keyboard navigation for all interactive elements
+- Skip navigation links
+- ARIA live regions for dynamic content
 
 ## Responsive Rules
 - Breakpoint definitions
@@ -128,3 +209,20 @@ DESIGN DECISION REQUIRED:
 - Navigation transformations
 - Typography scaling
 - Component behavior changes
+- Touch target sizing at each breakpoint
+- Orientation-specific layouts
+
+## Design Tokens
+DESIGN DECISION REQUIRED:
+- Colors: primary, secondary, semantic, neutral
+- Typography: families, sizes, weights, line heights
+- Spacing: base unit and scale
+- Shadows/elevation
+- Border radii
+- Motion/duration
+- Breakpoints
+- Z-index layers
+- Icon sizes and styles
+- Shadow/elevation values
+- Border radius values
+- Animation durations

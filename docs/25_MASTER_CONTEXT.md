@@ -38,6 +38,7 @@ Sprint 3 — AI Core. **COMPLETE.**
 - Sprint 2: auth service (`packages/auth/src/index.ts`), auth middleware (`apps/api/src/middleware/auth.ts`), `/auth/register`, `/auth/login`, `/profile` GET/PATCH/PATCH password, user table in DB, auth tests (`tests/src/auth.test.ts`).
 - Sprint 3: AI gateway (`packages/ai/src/index.ts`), `/assistant/chat` SSE streaming, `/conversations` CRUD, `/models` config, conversations/messages/model_config DB tables, AI and conversation tests (`tests/src/ai.test.ts`, `tests/src/conversations.test.ts`).
 - Design documentation phase: created `docs/08-design/` with UI/UX architecture, information architecture, design system, wireframe specification, and Figma implementation guide.
+- Design documentation verification pass completed: identified and fixed gaps in all five design documents including missing navigation areas (Reminders, People/Contacts, Projects, Goals, Habits), missing design system sections (Forms, Empty/Error/Success/Confirmation/Approval states, Progress Indicators, Charts, Voice Input), expanded wireframe specification with Foundation component screens, User Flows, and additional module detail, added accessibility and responsive details to Figma guide, and updated UI/UX architecture with privacy, notification, and verification sections.
 
 ## Next
 Sprint 4 — Memory system, knowledge graph, and semantic retrieval.
@@ -47,3 +48,4 @@ Sprint 4 — Memory system, knowledge graph, and semantic retrieval.
 - Database migration strategy finalized
 - Redis setup for caching
 - Integration tests with test database
+- Figma wireframing/design handoff preparation

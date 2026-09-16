@@ -109,3 +109,37 @@
 - Confirmation dialogs
 - Secondary confirmation for irreversible actions
 - Clear cancellation path
+
+## Privacy-Sensitive Interactions
+- Explicit consent for sensitive data access
+- Visual indicators when viewing or processing sensitive memories
+- Sensitivity classification displayed in UI
+- Granular privacy controls per memory or data type
+- Data minimization in UI display
+- Right-to-erasure workflows
+
+## Notification Interactions
+- Notification center with read/unread states
+- Channel-specific preferences
+- Inline notification actions
+- Batch management (mark all read, clear)
+- Notification grouping and threading
+- Do-not-disturb mode UI
+
+## Verification Feedback
+- Post-action verification summaries
+- Action result confirmation with evidence
+- Audit trail visibility in UI
+- "Verified" status indicators
+- Discrepancy alerts when verification fails
+- User-facing confirmation that actions completed as expected
+
+## Action Status
+- Real-time status indicators for ongoing actions
+- Pending, in-progress, completed, failed states
+- Progress bars for multi-step actions
+- Status badges for agents and automations
+- Historical action status in logs
+
+## Product Framing
+This product is a PERSONAL AI OPERATING SYSTEM, not merely a chatbot. Every interaction should reflect that the AI is a persistent, proactive assistant managing the user's full digital life — not just a conversational interface.

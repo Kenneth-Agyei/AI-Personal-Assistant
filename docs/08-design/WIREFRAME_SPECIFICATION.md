@@ -42,6 +42,78 @@
 - Important states: Breakpoint transitions
 - Relationships: All views
 
+### Typography
+- Purpose: Establish visual hierarchy
+- Primary user goal: Readable, consistent text
+- Major sections: Headings, body, mono, captions
+- Important actions: Scale, weight changes
+- Important states: Default, emphasized, muted
+- Relationships: All screens
+
+### Spacing
+- Purpose: Consistent visual rhythm
+- Primary user goal: Balanced layouts
+- Major sections: Padding, margins, gaps
+- Important actions: Adjust for components
+- Important states: Compact, comfortable, spacious
+- Relationships: All screens
+
+### Colors & Tokens
+- Purpose: Consistent visual language
+- Primary user goal: Recognizable brand and semantic colors
+- Major sections: Primary, secondary, semantic, neutral
+- Important actions: Apply tokens to components
+- Important states: Light, dark (if supported)
+- Relationships: All screens
+
+### Buttons
+- Purpose: Interactive actions
+- Primary user goal: Trigger actions confidently
+- Major sections: Primary, secondary, tertiary, destructive
+- Important actions: Click, tap, hover, focus
+- Important states: Default, hover, pressed, disabled, loading
+- Relationships: All interactive screens
+
+### Inputs
+- Purpose: Data entry
+- Primary user goal: Enter information accurately
+- Major sections: Text fields, selects, toggles, sliders
+- Important actions: Type, select, toggle
+- Important states: Default, focused, filled, error, disabled
+- Relationships: Forms, settings, search
+
+### Cards
+- Purpose: Group and display content
+- Primary user goal: Consume information efficiently
+- Major sections: Header, body, actions, metadata
+- Important actions: Click, expand, dismiss
+- Important states: Default, selected, hover, loading
+- Relationships: Lists, dashboards, AI responses
+
+### Dialogs
+- Purpose: Focused interactions
+- Primary user goal: Confirm or configure without leaving context
+- Major sections: Header, content, actions
+- Important actions: Confirm, cancel, close
+- Important states: Default, error, loading, destructive warning
+- Relationships: All screens requiring confirmation
+
+### Notifications
+- Purpose: Alert and inform
+- Primary user goal: Stay informed without interruption
+- Major sections: List, preferences, channels
+- Important actions: Mark read, dismiss, configure
+- Important states: Unread, read, archived
+- Relationships: Settings, all areas
+
+### Reusable Components
+- Purpose: Consistent UI building blocks
+- Primary user goal: Rapid, consistent screen assembly
+- Major sections: Icons, avatars, tags, dividers, tooltips
+- Important actions: Apply, customize
+- Important states: Default, interactive, disabled
+- Relationships: All screens
+
 ## CORE
 
 ### Command Center
@@ -51,6 +123,16 @@
 - Important actions: Navigate to features, dismiss suggestions
 - Important states: Empty, loaded, error
 - Relationships: All areas
+- Sub-sections:
+  - Current/Now view: today's date, weather, brief summary
+  - Next Actions: upcoming tasks and deadlines
+  - Today's Tasks: prioritized task list
+  - Calendar preview: today's events
+  - Priorities: flagged items and urgent items
+  - AI Suggestions: proactive recommendations
+  - Notifications: recent alerts
+  - Quick Actions: frequently used commands
+  - Assistant Entry Point: floating or prominent AI trigger
 
 ### AI Assistant / Chat
 - Purpose: Primary AI interaction
@@ -59,6 +141,16 @@
 - Important actions: Send message, regenerate, copy, feedback
 - Important states: Streaming, loading, error, empty
 - Relationships: All AI-surfaced features
+- Sub-sections:
+  - Conversation List/History: past conversations, search, new chat
+  - Chat Interface: message bubbles, input area, attachments
+  - Streaming Response: partial text display, typing indicators
+  - Tool/Action Status: tool call visibility, execution status
+  - Structured AI Cards: task cards, event cards, mission cards, research cards, memory cards, approval cards, file cards, automation cards
+  - Confirmation UI: approve/reject/simulate for AI-proposed actions
+  - Errors: error messages with retry
+  - Retry: regenerate or re-execute failed actions
+  - Undo/Rollback: revert AI-proposed actions
 
 ## PRODUCTIVITY
 
@@ -68,7 +160,7 @@
 - Major sections: List, filters, priorities, deadlines
 - Important actions: Create, complete, filter, sort
 - Important states: Empty, completed, overdue
-- Relationships: Missions, calendar
+- Relationships: Missions, calendar, goals, projects, habits, reminders
 
 ### Task Details
 - Purpose: View/edit task
@@ -76,7 +168,7 @@
 - Major sections: Fields, subtasks, comments, history
 - Important actions: Edit, complete, delete, link
 - Important states: Editing, viewing
-- Relationships: Tasks list, missions
+- Relationships: Tasks list, missions, calendar
 
 ### Calendar
 - Purpose: View schedule
@@ -84,7 +176,7 @@
 - Major sections: Day/week/month views, events
 - Important actions: Create event, navigate, filter
 - Important states: Empty, conflict, selected
-- Relationships: Tasks, events
+- Relationships: Tasks, events, reminders
 
 ### Event Details
 - Purpose: View/edit event
@@ -94,6 +186,46 @@
 - Important states: Editing, conflict warning
 - Relationships: Calendar
 
+### Reminders
+- Purpose: Manage reminders
+- Primary user goal: Stay on top of time-based triggers
+- Major sections: List, filters, schedule, snooze
+- Important actions: Create, snooze, dismiss, edit
+- Important states: Active, snoozed, dismissed, overdue
+- Relationships: Calendar, tasks, notifications
+
+### People/Contacts
+- Purpose: Manage contacts/people
+- Primary user goal: Track relationships
+- Major sections: List, details, interactions
+- Important actions: Add, edit, link memories
+- Important states: Empty, linked
+- Relationships: Memory, messages, projects
+
+### Projects
+- Purpose: Track projects
+- Primary user goal: Monitor progress
+- Major sections: List, details, tasks, files
+- Important actions: Create, update, archive
+- Important states: Active, completed
+- Relationships: Tasks, missions, files, goals
+
+### Goals
+- Purpose: Define objectives
+- Primary user goal: Set direction
+- Major sections: Goal list, progress, milestones
+- Important actions: Create, update, complete
+- Important states: Active, completed
+- Relationships: Missions, tasks, projects
+
+### Habits
+- Purpose: Track habits
+- Primary user goal: Build consistent routines
+- Major sections: Habit list, frequency, streaks
+- Important actions: Create, mark complete, edit, delete
+- Important states: Active, streak, broken
+- Relationships: Tasks, goals, progress
+
 ## PERSONAL CONTEXT
 
 ### Memory
@@ -102,7 +234,7 @@
 - Major sections: List, search, filters, confidence
 - Important actions: Search, filter, view details, delete
 - Important states: Empty, sensitive
-- Relationships: AI Assistant, people, projects
+- Relationships: AI Assistant, people, projects, goals
 
 ### Memory Details
 - Purpose: Inspect single memory
@@ -330,6 +462,14 @@
 - Important states: Passing, failing
 - Relationships: Developer dashboard
 
+### Developer Activity
+- Purpose: Review developer actions
+- Primary user goal: Track productivity
+- Major sections: Activity log, contributions, reviews
+- Important actions: Filter, refresh
+- Important states: Active, idle
+- Relationships: Developer dashboard
+
 ## FINANCE
 
 ### Finance Dashboard
@@ -371,6 +511,22 @@
 - Important actions: Generate, export, filter
 - Important states: Generating, complete
 - Relationships: Finance dashboard
+
+### Savings Goals
+- Purpose: Track savings targets
+- Primary user goal: Build financial reserves
+- Major sections: Goal list, progress, contributions
+- Important actions: Create, contribute, update
+- Important states: Active, completed, behind
+- Relationships: Finance dashboard, budgets
+
+### Transaction/Action Confirmation
+- Purpose: Confirm financial actions
+- Primary user goal: Verify transactions before execution
+- Major sections: Details, amount, recipient, confirmation
+- Important actions: Confirm, cancel
+- Important states: Pending confirmation, confirmed, cancelled
+- Relationships: Expenses, bills, budgets
 
 ## SYSTEM
 
@@ -429,3 +585,109 @@
 - Important actions: Request export, download
 - Important states: Processing, ready
 - Relationships: Privacy & Security
+
+### Data Export/Delete
+- Purpose: Full data management
+- Primary user goal: Control all personal data
+- Major sections: Export, delete, schedule, confirmation
+- Important actions: Export, request deletion, confirm
+- Important states: Processing, ready, pending deletion
+- Relationships: Privacy & Security
+
+### Connected Services
+- Purpose: Manage third-party connections
+- Primary user goal: View and manage linked services
+- Major sections: Service list, status, auth, permissions
+- Important actions: Connect, disconnect, re-authenticate
+- Important states: Connected, error, expired
+- Relationships: Integrations, Settings
+
+### Settings
+- Purpose: Application configuration
+- Primary user goal: Customize app behavior
+- Major sections: Profile, AI preferences, integrations, permissions, privacy
+- Important actions: Save, reset, test
+- Important states: Saved, error
+- Relationships: All areas
+
+## USER FLOWS
+
+### Flow 1: AI Assistant → Confirmation → Execution → Verification
+- User sends message to AI Assistant
+- AI proposes an action (e.g., create task, send email)
+- UI presents confirmation dialog with action details
+- User approves or rejects
+- On approval, action executes with status indicator
+- Verification summary displayed post-execution
+- Audit trail recorded and visible
+
+### Flow 2: Mission → Milestones → Tasks → Execution → Progress
+- User views Mission list
+- Selects a mission to see milestones
+- Milestones contain linked tasks
+- User completes tasks and updates milestones
+- Progress tracked visually
+- Mission status updates automatically
+
+### Flow 3: Automation → Trigger → Conditions → AI Decision → Approval → Action → Verification → Audit
+- User creates automation with trigger, conditions, and actions
+- Trigger fires based on conditions
+- AI evaluates and makes a decision
+- If consequential, approval required
+- User approves/rejects
+- Action executes
+- Verification confirms success
+- Audit log records entire chain
+
+### Flow 4: Memory → Search → View → Edit/Delete/Privacy
+- User searches memories
+- Selects a memory to view details
+- Can edit content, delete, or adjust privacy
+- Sensitivity classification visible
+- Source and confidence displayed
+- Privacy controls per memory
+
+### Flow 5: Research → Sources → Results → Report → Save/Export
+- User starts a research session
+- Adds sources and searches
+- Reviews results with citations
+- Generates a report
+- Saves or exports the report
+- Sources remain linked
+
+### Flow 6: Learning → Plan → Study Session → Quiz → Progress
+- User selects a learning plan
+- Enters a study session
+- Takes quizzes within the session
+- Progress tracked and updated
+- Achievements and streaks recorded
+
+### Flow 7: Agent → Permissions → Activity → Approval/Intervention
+- User views agent list and selects an agent
+- Reviews permissions and configuration
+- Monitors agent activity
+- Intervenes when approval needed
+- Activity log available for audit
+
+### Flow 8: Files → Upload → Analysis → AI Interaction
+- User uploads a file
+- System processes and analyzes
+- AI interacts with file content
+- Results displayed in structured cards
+- User can download, share, or further analyze
+
+### Flow 9: Calendar → Event → Conflict/Availability → Confirmation
+- User views calendar
+- Creates or edits an event
+- System checks for conflicts and availability
+- Conflict warning displayed if applicable
+- User confirms or adjusts
+- Event saved with status
+
+### Flow 10: Settings → Integrations → Permissions/Privacy
+- User navigates to Settings
+- Selects Integrations to manage connected services
+- Reviews permissions for each service
+- Adjusts privacy settings
+- Saves configuration
+- Connected services status updated

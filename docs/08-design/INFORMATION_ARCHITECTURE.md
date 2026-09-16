@@ -23,6 +23,13 @@
 - Deadlines and reminders
 - Completion tracking
 
+### Reminders
+- Reminder list
+- Time-based triggers
+- Snooze and dismiss
+- Recurring reminders
+- Notification integration
+
 ### Calendar
 - Day/week/month views
 - Event creation
@@ -36,6 +43,34 @@
 - Memory details
 - Sources and confidence
 - Sensitivity classification
+
+### People / Contacts
+- Contact list
+- Relationship mapping
+- Interaction history
+- People linked to memories
+- Communication history
+
+### Projects
+- Project list
+- Project details
+- Tasks and milestones
+- Files and resources
+- Team collaboration
+
+### Goals
+- Goal list
+- Progress tracking
+- Milestones
+- Deadlines
+- Achievement history
+
+### Habits
+- Habit list
+- Frequency tracking
+- Streaks
+- Progress visualization
+- Habit insights
 
 ### Missions
 - Mission list
@@ -56,6 +91,13 @@
 - Agent capabilities
 - Agent activity
 - Coordination status
+
+### Approvals
+- Approval queue
+- Context and details
+- Approve/reject/simulate
+- Audit trail
+- Pending actions
 
 ### Files
 - File browser
@@ -90,7 +132,9 @@
 - Expenses
 - Budgets
 - Bills
+- Savings goals
 - Reports
+- Transaction confirmation
 
 ### Notifications
 - Notification center
@@ -99,12 +143,13 @@
 - History
 
 ### Settings
-- Profile
+- Profile / Account
 - AI preferences
 - Integrations
 - Permissions
 - Privacy & Security
-- Data export
+- Data export / delete
+- Connected services
 
 ## Hierarchy
 - Top-level: main navigation areas
@@ -136,14 +181,23 @@
 - Manage finances
 - Handle notifications
 - Configure settings
+- Manage habits and reminders
+- Track goals and projects
+- Interact with people/contacts
 
 ## Cross-Module Navigation
 - AI Assistant can surface tasks, calendar events, missions, approvals, research, memories, files, automation results
-- Tasks can link to missions and calendar
+- Tasks can link to missions, calendar, goals, and projects
 - Calendar can link to tasks and events
 - Memory can link to people, projects, goals
 - Files can link to research and learning
 - Developer tools can link to repositories and code context
+- Finance links to budgets, bills, and transaction confirmations
+- Notifications link to Settings preferences
+- People/Contacts link to Memory, messages, and projects
+- Goals link to Missions, Tasks, and Projects
+- Habits link to Tasks and Goals
+- Reminders link to Calendar and Tasks
 
 ## Mobile Navigation Strategy
 - Bottom navigation bar for top-level areas
