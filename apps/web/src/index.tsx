@@ -1,4 +1,13 @@
-// Placeholder — Next.js application setup pending Sprint 1
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import MemoryPage from "./pages/Memory";
+
 export default function App() {
-  return null;
+  return (
+    <Router>
+      <Routes>
+        <Route path="/memory" element={<MemoryPage />} />
+      </Routes>
+    </Router>
+  );
 }
