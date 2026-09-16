@@ -41,7 +41,7 @@ Sprint 6 — Calendar. **COMPLETE.**
 - Design documentation verification pass completed.
 - Sprint 4: Memory database schema, memory service, AI Gateway integration, memory API routes, memory UI, security/privacy protections, tests.
 - Sprint 5: Productivity database schema (tasks, goals, habits with user ownership, priorities, deadlines, status, progress, frequency, streak), productivity service (CRUD for tasks/goals/habits), productivity API routes (/productivity/tasks, /goals, /habits with auth), productivity tests.
-- Sprint 6: Calendar database schema (calendar_connections, calendar_events, reminders with user ownership, conflict detection), calendar service (event/reminder CRUD, conflict check), calendar API routes (/calendar/events, /reminders with auth), calendar tests.
+- Sprint 6: Calendar database schema (calendar_connections, calendar_events, reminders with user ownership, conflict detection), calendar service (event/reminder CRUD, conflict check), calendar API routes (/calendar/events, /reminders with auth), calendar tests, environment variables for calendar integration.
 
 ## Next
 Sprint 7 — Communication / Messaging (if defined).
