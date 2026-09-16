@@ -1,13 +1,40 @@
-# UI/UX Design Documentation
+# AI Personal Assistant
 
-This directory contains the design foundation for the AI Personal Assistant.
+## Development Workflow
 
-## Contents
-- UI_UX_ARCHITECTURE.md — Principles, patterns, states, and AI-native interactions
-- INFORMATION_ARCHITECTURE.md — Navigation areas, hierarchy, and user flows
-- DESIGN_SYSTEM.md — Typography, spacing, components, and accessibility
-- WIREFRAME_SPECIFICATION.md — Wireframe definitions for Figma
-- FIGMA_IMPLEMENTATION_GUIDE.md — Figma structure and handoff guidance
+1. Read `docs/25_MASTER_CONTEXT.md` and relevant sprint documents.
+2. Inspect existing implementation before editing.
+3. Make small, composable changes.
+4. Run `npm run typecheck`, `npm run lint`, `npm run test` before committing.
+5. Update documentation after meaningful changes.
 
-## Status
-Design documentation verification and completion pass complete. All five design documents reviewed and gaps fixed. Ready for Figma wireframing. Implementation pending Sprint 4+.
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| `docs/01_PRD.md` | Product Requirements Document |
+| `docs/02_Product_Features.md` | Feature Catalogue |
+| `docs/03_System_Architecture.md` | System Architecture |
+| `docs/04_Technical_Architecture.md` | Technical Architecture |
+| `docs/05_Database_Design.md` | Database Design |
+| `docs/00_DEVELOPMENT_RULES.md` | Development Rules |
+| `docs/25_MASTER_CONTEXT.md` | Master Context |
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run build` | Build all packages |
+| `npm run typecheck` | Run TypeScript type checking |
+| `npm run lint` | Run ESLint |
+| `npm run lint:fix` | Run ESLint with auto-fix |
+| `npm run format` | Format with Prettier |
+| `npm run format:check` | Check formatting |
+| `npm run test` | Run tests |
+| `npm run test:coverage` | Run tests with coverage |
+| `npm run validate:env` | Validate environment configuration |
+| `npm run clean` | Remove all node_modules and build output |
+
+## License
+
+Internal use only.
