@@ -99,5 +99,7 @@ export async function ensureTables(): Promise<void> {
 
 export async function migrate(): Promise<void> {
   await ensureTables();
-  console.log("Migrations placeholder — implement with a migration tool in SprintContinue with memory service. 1+.");
+  console.log("Migrations placeholder — implement with a migration tool in Sprint 1+.");
 }
+
+export { pool };

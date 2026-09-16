@@ -237,7 +237,7 @@ export class MemoryService {
   async detectConflict(userId: string, content: string, category?: string): Promise<Memory | null> {
     const result = await this.pool.query(
       `SELECT * FROM memories WHERE user_id = $1 AND category = $2 AND lifecycle_state = 'active' AND content <> $3 LIMIT 1`,
-      [userContinue with AI integration.Id, category || "fact", content]
+      [userId, category || "fact", content]
     );
     return result.rows[0] || null;
   }
