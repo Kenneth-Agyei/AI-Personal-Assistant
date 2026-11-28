@@ -1,6 +1,6 @@
 import { anthropic } from '@ai-sdk/anthropic';
 import { google } from '@ai-sdk/google';
-import { openai } from '@ai-sdk/openai';
+import { createOpenAI, openai } from '@ai-sdk/openai';
 import {
   generateText,
   isStepCount,
@@ -33,6 +33,19 @@ export class ProviderConfigurationError extends Error {
   }
 }
 
+export function getOllamaBaseUrl(): string {
+  return process.env.OLLAMA_BASE_URL?.trim() || 'http://127.0.0.1:11434/v1';
+}
+
+export function isLocalOllamaEndpoint(baseUrl = getOllamaBaseUrl()): boolean {
+  try {
+    const host = new URL(baseUrl).hostname.toLowerCase();
+    return host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]';
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Resolves a Vercel AI SDK LanguageModel instance for the requested provider and model ID.
  */
@@ -53,11 +66,19 @@ export function resolveLanguageModel(provider: SupportedProvider, modelId: strin
         throw new ProviderConfigurationError('google', 'GOOGLE_GENERATIVE_AI_API_KEY');
       }
       return google(modelId);
+    case 'ollama': {
+      const ollama = createOpenAI({
+        baseURL: getOllamaBaseUrl(),
+        apiKey: process.env.OLLAMA_API_KEY?.trim() || 'ollama',
+      });
+      return ollama.chat(modelId);
+    }
   }
 }
 
 /**
  * Enforces explicit prompt-egress consent before transmitting user context to a hosted provider.
+ * Local loopback Ollama endpoints operate without external prompt egress.
  */
 export function assertHostedProviderConsent(
   db: AssistantDatabase,
@@ -65,6 +86,9 @@ export function assertHostedProviderConsent(
   sessionId: string,
   provider: SupportedProvider,
 ): void {
+  if (provider === 'ollama' && isLocalOllamaEndpoint()) {
+    return;
+  }
   if (!hasActiveProviderConsent(db, userId, provider)) {
     recordAuditEvent(db, {
       userId,

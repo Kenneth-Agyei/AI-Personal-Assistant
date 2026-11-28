@@ -3,12 +3,13 @@ import { eq } from 'drizzle-orm';
 import type { AssistantDatabase } from '@/db';
 import { modelConfigs } from '@/db/schema';
 
-export type SupportedProvider = 'openai' | 'anthropic' | 'google';
+export type SupportedProvider = 'openai' | 'anthropic' | 'google' | 'ollama';
 
 export interface ModelCatalogEntry {
   provider: SupportedProvider;
   model: string;
   label: string;
+  localOnly?: boolean;
 }
 
 export const AVAILABLE_MODELS: ModelCatalogEntry[] = [
@@ -26,6 +27,18 @@ export const AVAILABLE_MODELS: ModelCatalogEntry[] = [
   },
   { provider: 'google', model: 'gemini-2.5-flash', label: 'Google — Gemini 2.5 Flash' },
   { provider: 'google', model: 'gemini-2.5-pro', label: 'Google — Gemini 2.5 Pro' },
+  {
+    provider: 'ollama',
+    model: 'llama3.2',
+    label: 'Ollama (Local) — Llama 3.2',
+    localOnly: true,
+  },
+  {
+    provider: 'ollama',
+    model: 'qwen2.5:7b',
+    label: 'Ollama (Local) — Qwen 2.5 7B',
+    localOnly: true,
+  },
 ];
 
 export interface UserModelConfig {
@@ -38,7 +51,9 @@ export interface UserModelConfig {
 export function getDefaultModelConfig(): UserModelConfig {
   const envProvider = process.env.AI_DEFAULT_PROVIDER;
   const provider: SupportedProvider =
-    envProvider === 'anthropic' || envProvider === 'google' ? envProvider : 'openai';
+    envProvider === 'anthropic' || envProvider === 'google' || envProvider === 'ollama'
+      ? envProvider
+      : 'openai';
   return {
     provider,
     model: process.env.AI_DEFAULT_MODEL ?? 'gpt-4o-mini',
@@ -52,7 +67,9 @@ export function getUserModelConfig(db: AssistantDatabase, userId: string): UserM
   if (!row) return getDefaultModelConfig();
 
   const provider: SupportedProvider =
-    row.provider === 'anthropic' || row.provider === 'google' ? row.provider : 'openai';
+    row.provider === 'anthropic' || row.provider === 'google' || row.provider === 'ollama'
+      ? row.provider
+      : 'openai';
   return {
     provider,
     model: row.model,

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getDatabase } from '@/db';
+import { isLocalOllamaEndpoint } from '@/core/ai/gateway';
 import {
   grantProviderConsent,
   hasActiveProviderConsent,
@@ -10,7 +11,7 @@ import {
 import { getAuthContext } from '@/core/security/session';
 import { jsonError, parseJsonBody } from '@/lib/http';
 
-const SUPPORTED_PROVIDERS = ['openai', 'anthropic', 'google'] as const;
+const SUPPORTED_PROVIDERS = ['openai', 'anthropic', 'google', 'ollama'] as const;
 
 const consentSchema = z.object({
   provider: z.enum(SUPPORTED_PROVIDERS),
@@ -24,9 +25,14 @@ export async function GET(req: Request): Promise<NextResponse> {
     return jsonError('Unauthorized', 'UNAUTHORIZED', 401);
   }
 
+  const localOllama = isLocalOllamaEndpoint();
   const consents = SUPPORTED_PROVIDERS.map((provider) => ({
     provider,
-    consented: hasActiveProviderConsent(db, auth.user.id, provider),
+    consented:
+      provider === 'ollama' && localOllama
+        ? true
+        : hasActiveProviderConsent(db, auth.user.id, provider),
+    localOnly: provider === 'ollama' && localOllama,
     disclosureVersion: PROMPT_EGRESS_DISCLOSURE_VERSION,
   }));
 

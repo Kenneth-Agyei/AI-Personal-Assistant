@@ -1,7 +1,15 @@
 import { randomUUID } from 'crypto';
 import { and, asc, desc, eq } from 'drizzle-orm';
 import type { AssistantDatabase } from '@/db';
-import { messageDrafts, people } from '@/db/schema';
+import { calendarConnections, messageDrafts, people } from '@/db/schema';
+import { decryptSecret } from '@/core/security/encryption';
+
+export class ConnectorNotConfiguredError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ConnectorNotConfiguredError';
+  }
+}
 
 export class CommunicationService {
   constructor(private readonly db: AssistantDatabase) {}
@@ -153,5 +161,97 @@ export class CommunicationService {
       .where(and(eq(messageDrafts.id, id), eq(messageDrafts.userId, userId)))
       .run();
     return res.changes > 0;
+  }
+
+  /**
+   * Dispatches an approved message draft via Gmail API or WhatsApp Cloud API.
+   * Never marks as sent unless the external connector responds with 2xx.
+   */
+  async sendDraft(userId: string, draftId: string, fetcher: typeof fetch = fetch) {
+    const draft = this.db
+      .select()
+      .from(messageDrafts)
+      .where(and(eq(messageDrafts.id, draftId), eq(messageDrafts.userId, userId)))
+      .get();
+    if (!draft) {
+      throw new Error('Message draft not found');
+    }
+    if (draft.status === 'sent') {
+      return draft;
+    }
+
+    if (draft.channel === 'email') {
+      const conn = this.db
+        .select()
+        .from(calendarConnections)
+        .where(
+          and(eq(calendarConnections.userId, userId), eq(calendarConnections.provider, 'google')),
+        )
+        .get();
+      if (!conn?.accessTokenEncrypted) {
+        throw new ConnectorNotConfiguredError(
+          'Google OAuth connection required to dispatch emails via Gmail API.',
+        );
+      }
+
+      const accessToken = decryptSecret(conn.accessTokenEncrypted);
+      const mime = [
+        `To: ${draft.recipient}`,
+        `Subject: ${draft.subject || 'Message from Kenny AI'}`,
+        'Content-Type: text/plain; charset=utf-8',
+        '',
+        draft.body,
+      ].join('\r\n');
+      const raw = Buffer.from(mime, 'utf8')
+        .toString('base64')
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+
+      const res = await fetcher('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ raw }),
+      });
+      if (!res.ok) {
+        throw new Error(`Gmail API returned ${res.status}`);
+      }
+    } else {
+      const token = process.env.WHATSAPP_ACCESS_TOKEN?.trim();
+      const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
+      if (!token || !phoneId) {
+        throw new ConnectorNotConfiguredError(
+          'WhatsApp Cloud API credentials (WHATSAPP_ACCESS_TOKEN and WHATSAPP_PHONE_NUMBER_ID) are not configured.',
+        );
+      }
+      const res = await fetcher(`https://graph.facebook.com/v20.0/${phoneId}/messages`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          messaging_product: 'whatsapp',
+          to: draft.recipient,
+          type: 'text',
+          text: { body: draft.body },
+        }),
+      });
+      if (!res.ok) {
+        throw new Error(`WhatsApp Cloud API returned ${res.status}`);
+      }
+    }
+
+    const updatedAt = Date.now();
+    this.db
+      .update(messageDrafts)
+      .set({ status: 'sent', updatedAt })
+      .where(and(eq(messageDrafts.id, draftId), eq(messageDrafts.userId, userId)))
+      .run();
+
+    return { ...draft, status: 'sent' as const, updatedAt };
   }
 }

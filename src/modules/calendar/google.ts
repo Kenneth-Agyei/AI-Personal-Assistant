@@ -23,10 +23,14 @@ export function getGoogleCalendarConfig(): GoogleOAuthConfig | null {
 
 export function buildGoogleCalendarAuthUrl(config: GoogleOAuthConfig, state: string): string {
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+  const scopes = ['https://www.googleapis.com/auth/calendar.readonly', 'openid', 'email'];
+  if (process.env.ENABLE_GMAIL_SEND === 'true') {
+    scopes.push('https://www.googleapis.com/auth/gmail.send');
+  }
   url.searchParams.set('client_id', config.clientId);
   url.searchParams.set('redirect_uri', config.redirectUri);
   url.searchParams.set('response_type', 'code');
-  url.searchParams.set('scope', 'https://www.googleapis.com/auth/calendar.readonly openid email');
+  url.searchParams.set('scope', scopes.join(' '));
   url.searchParams.set('access_type', 'offline');
   url.searchParams.set('prompt', 'consent');
   url.searchParams.set('state', state);

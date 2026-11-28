@@ -6,6 +6,9 @@ import { automationRuns, automations } from '@/db/schema';
 import { recordAuditEvent } from '@/core/security/audit';
 import { executeToolThroughGateway } from '@/core/tools/gateway';
 import { TOOL_REGISTRY } from '@/core/tools/registry';
+import { CalendarService } from '@/modules/calendar/service';
+import { CommunicationService } from '@/modules/communication/service';
+import { ProductivityService } from '@/modules/productivity/service';
 
 export type AutomationTriggerType =
   'manual' | 'schedule' | 'task_overdue' | 'birthday' | 'calendar_conflict';
@@ -158,5 +161,62 @@ export class AutomationService {
     });
 
     return { run: runRecord, gateway: gwResult };
+  }
+
+  /**
+   * Evaluates all enabled non-manual automation rules for a user and executes matching triggers
+   * through the centralized Tool Gateway without bypassing confirmation rules.
+   */
+  async evaluateScheduledTick(userId: string, sessionId: string, now = Date.now()) {
+    const rules = this.listAutomations(userId).filter(
+      (r) => r.enabled && r.triggerType !== 'manual',
+    );
+    const prod = new ProductivityService(this.db);
+    const comm = new CommunicationService(this.db);
+    const cal = new CalendarService(this.db);
+
+    const overdueCount = prod
+      .listTasks(userId, 'pending', 50)
+      .filter((t) => t.deadline !== null && t.deadline < now).length;
+    const birthdayCount = comm.getUpcomingBirthdays(userId, 7, new Date(now)).length;
+    const events = cal.listEvents(userId, {
+      start: now,
+      end: now + 7 * 86400000,
+      limit: 50,
+    });
+    let hasConflict = false;
+    for (let i = 0; i < events.length - 1; i++) {
+      if (events[i].endTime > events[i + 1].startTime) {
+        hasConflict = true;
+        break;
+      }
+    }
+
+    const results: Array<{ automationId: string; name: string; status: string; summary: string }> =
+      [];
+    for (const rule of rules) {
+      const lastRunAt = rule.recentRuns[0]?.createdAt ?? 0;
+      const cooldownMs = rule.triggerType === 'schedule' ? 12 * 3600 * 1000 : 6 * 3600 * 1000;
+      if (lastRunAt > 0 && now - lastRunAt < cooldownMs) continue;
+
+      let shouldFire = false;
+      if (rule.triggerType === 'schedule') shouldFire = true;
+      if (rule.triggerType === 'task_overdue' && overdueCount > 0) shouldFire = true;
+      if (rule.triggerType === 'birthday' && birthdayCount > 0) shouldFire = true;
+      if (rule.triggerType === 'calendar_conflict' && hasConflict) shouldFire = true;
+      if (!shouldFire) continue;
+
+      const exec = await this.runAutomation(userId, sessionId, rule.id, 'live');
+      if (exec) {
+        results.push({
+          automationId: rule.id,
+          name: rule.name,
+          status: exec.run.status,
+          summary: exec.run.summary,
+        });
+      }
+    }
+
+    return { evaluated: rules.length, triggered: results.length, results };
   }
 }

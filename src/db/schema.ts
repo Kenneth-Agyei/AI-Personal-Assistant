@@ -658,3 +658,22 @@ export const financeSavingsGoals = sqliteTable(
   },
   (table) => [index('idx_finance_savings_user').on(table.userId)],
 );
+
+export const semanticVectors = sqliteTable(
+  'semantic_vectors',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    sourceType: text('source_type', { enum: ['memory', 'document_chunk'] }).notNull(),
+    sourceId: text('source_id').notNull(),
+    dimensions: integer('dimensions').notNull(),
+    vectorJson: text('vector_json').notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [
+    index('idx_semantic_vectors_user_type').on(table.userId, table.sourceType),
+    index('idx_semantic_vectors_source').on(table.sourceType, table.sourceId),
+  ],
+);

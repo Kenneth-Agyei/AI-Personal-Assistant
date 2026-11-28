@@ -7,7 +7,7 @@ import { getAuthContext } from '@/core/security/session';
 import { jsonError, parseJsonBody } from '@/lib/http';
 
 const modelConfigSchema = z.object({
-  provider: z.enum(['openai', 'anthropic', 'google']),
+  provider: z.enum(['openai', 'anthropic', 'google', 'ollama']),
   model: z.string().trim().min(1).max(120),
   temperature: z.number().min(0).max(2).default(0.7),
   maxTokens: z.number().int().min(64).max(32768).default(2048),

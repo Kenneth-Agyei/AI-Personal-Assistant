@@ -57,7 +57,7 @@ function isApprovalOutput(val: unknown): val is ApprovalOutput {
 export default function AssistantPage() {
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [activeConvId, setActiveConvId] = useState<string | null>(null);
-  const [provider, setProvider] = useState<'openai' | 'anthropic' | 'google'>('openai');
+  const [provider, setProvider] = useState<'openai' | 'anthropic' | 'google' | 'ollama'>('openai');
   const [modelName, setModelName] = useState('gpt-4o-mini');
   const [consented, setConsented] = useState<boolean | null>(null);
   const [input, setInput] = useState('');
@@ -164,7 +164,7 @@ export default function AssistantPage() {
       }
       if (cfgRes.ok && conRes.ok) {
         const cfg = (await cfgRes.json()) as {
-          config: { provider: 'openai' | 'anthropic' | 'google'; model: string };
+          config: { provider: 'openai' | 'anthropic' | 'google' | 'ollama'; model: string };
         };
         const con = (await conRes.json()) as {
           consents: Array<{ provider: string; consented: boolean }>;

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { getDatabase } from '@/db';
 import { getAuthContext } from '@/core/security/session';
 import { jsonError, parseJsonBody } from '@/lib/http';
+import { parseReceiptText } from '@/modules/finance/receipt';
 import { FinanceService } from '@/modules/finance/service';
 
 const financeActionSchema = z.discriminatedUnion('action', [
@@ -42,6 +43,10 @@ const financeActionSchema = z.discriminatedUnion('action', [
     action: z.literal('savings_contribute'),
     goalId: z.string().trim().min(1),
     deltaCents: z.number().int(),
+  }),
+  z.object({
+    action: z.literal('parse_receipt'),
+    receiptText: z.string().trim().min(1).max(20000),
   }),
 ]);
 
@@ -88,6 +93,10 @@ export async function POST(req: Request): Promise<NextResponse> {
       const goal = svc.contributeSavings(auth.user.id, parsed.data.goalId, parsed.data.deltaCents);
       if (!goal) return jsonError('Savings goal not found', 'NOT_FOUND', 404);
       return NextResponse.json({ goal });
+    }
+    case 'parse_receipt': {
+      const preview = parseReceiptText(parsed.data.receiptText);
+      return NextResponse.json({ preview });
     }
   }
 }

@@ -62,6 +62,29 @@ export default function FinancePage() {
 
   const [goalName, setGoalName] = useState('');
   const [goalTargetUsd, setGoalTargetUsd] = useState('');
+  const [receiptText, setReceiptText] = useState('');
+
+  async function parseReceipt(e: React.FormEvent) {
+    e.preventDefault();
+    if (!receiptText.trim()) return;
+    setError(null);
+    const res = await fetch('/api/finance', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'parse_receipt', receiptText }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.preview) {
+      setError(data.error ?? 'Unable to parse receipt text');
+      return;
+    }
+    setKind('expense');
+    setCategory(data.preview.suggestedCategory ?? 'General');
+    if (data.preview.amountCents) {
+      setAmountUsd((data.preview.amountCents / 100).toFixed(2));
+    }
+    setDescription(data.preview.description ?? 'Receipt entry');
+  }
 
   async function refresh() {
     const res = await fetch('/api/finance', { cache: 'no-store' });
@@ -246,6 +269,21 @@ export default function FinancePage() {
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <Button type="submit">Add Entry</Button>
+            </form>
+            <form onSubmit={parseReceipt} className="mt-4 space-y-2 border-t border-slate-100 pt-3">
+              <p className="text-xs font-medium text-slate-600">
+                Receipt Text Extractor (pre-fills fields above for review)
+              </p>
+              <textarea
+                rows={2}
+                value={receiptText}
+                onChange={(e) => setReceiptText(e.target.value)}
+                placeholder="Paste OCR / receipt text (e.g. Trader Market ... TOTAL $42.75)..."
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              />
+              <Button type="submit" size="sm" variant="secondary">
+                Extract Into Form
+              </Button>
             </form>
           </Card>
 

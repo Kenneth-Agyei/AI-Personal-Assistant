@@ -128,12 +128,32 @@ export default function AutomationsPage() {
     await refresh();
   }
 
+  async function runScheduledTick() {
+    setError(null);
+    setRunFeedback(null);
+    const res = await fetch('/api/automations/tick', { method: 'POST' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setError(data.error ?? 'Scheduled tick failed');
+      return;
+    }
+    setRunFeedback(
+      `Evaluated ${data.evaluated ?? 0} scheduled/trigger rule(s), triggered ${data.triggered ?? 0}, created ${data.notificationsCreated ?? 0} proactive notification(s).`,
+    );
+    await refresh();
+  }
+
   return (
     <AppShell
       title="Automation Engine"
       subtitle="Trigger → Condition → Tool Gateway (Dry-Run Simulation or Tier-2 Approval) → Audit"
     >
       <div className="space-y-6">
+        <div className="flex justify-end">
+          <Button size="sm" variant="secondary" onClick={runScheduledTick}>
+            Run Proactive &amp; Schedule Tick
+          </Button>
+        </div>
         {error ? <Alert tone="danger">{error}</Alert> : null}
         {runFeedback ? (
           <Alert tone="info">

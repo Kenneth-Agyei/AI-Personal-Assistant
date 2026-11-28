@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import { and, desc, eq, inArray, ne } from 'drizzle-orm';
 import type { AssistantDatabase } from '@/db';
 import { memories } from '@/db/schema';
+import { SemanticVectorStore } from '@/core/memory/embeddings';
 
 export type MemoryCategory =
   | 'fact'
@@ -89,6 +90,9 @@ export class MemoryService {
     };
 
     this.db.insert(memories).values(record).run();
+    if (record.lifecycleState === 'active') {
+      new SemanticVectorStore(this.db).upsert(userId, 'memory', record.id, record.content);
+    }
     return record;
   }
 
@@ -134,53 +138,113 @@ export class MemoryService {
   ) {
     const safeLimit = Math.min(Math.max(options.limit ?? 10, 1), 50);
     const ftsQuery = buildSafeFtsQuery(queryText);
-    if (!ftsQuery) {
-      return [];
-    }
-
-    const privacyFilter = options.includeSensitive ? '' : "AND m.privacy_level != 'sensitive'";
-    const stmt = this.sqlite.prepare(`
-      SELECT m.*
-      FROM memories_fts f
-      JOIN memories m ON m.id = f.memory_id
-      WHERE f.user_id = ?
-        AND m.user_id = ?
-        AND m.lifecycle_state = 'active'
-        ${privacyFilter}
-        AND memories_fts MATCH ?
-      ORDER BY bm25(memories_fts), m.relevance DESC, m.updated_at DESC
-      LIMIT ?
-    `);
-
-    const rows = stmt.all(userId, userId, ftsQuery, safeLimit) as Array<{
+    const ftsRows: Array<{
       id: string;
-      user_id: string;
+      userId: string;
       category: MemoryCategory;
       content: string;
       source: string;
       confidence: number;
       relevance: number;
-      lifecycle_state: MemoryLifecycleState;
-      privacy_level: MemoryPrivacyLevel;
-      metadata_json: string;
-      created_at: number;
-      updated_at: number;
-    }>;
+      lifecycleState: MemoryLifecycleState;
+      privacyLevel: MemoryPrivacyLevel;
+      metadataJson: string;
+      createdAt: number;
+      updatedAt: number;
+    }> = [];
 
-    return rows.map((r) => ({
-      id: r.id,
-      userId: r.user_id,
-      category: r.category,
-      content: r.content,
-      source: r.source,
-      confidence: r.confidence,
-      relevance: r.relevance,
-      lifecycleState: r.lifecycle_state,
-      privacyLevel: r.privacy_level,
-      metadataJson: r.metadata_json,
-      createdAt: r.created_at,
-      updatedAt: r.updated_at,
-    }));
+    if (ftsQuery) {
+      const privacyFilter = options.includeSensitive ? '' : "AND m.privacy_level != 'sensitive'";
+      const stmt = this.sqlite.prepare(`
+        SELECT m.*
+        FROM memories_fts f
+        JOIN memories m ON m.id = f.memory_id
+        WHERE f.user_id = ?
+          AND m.user_id = ?
+          AND m.lifecycle_state = 'active'
+          ${privacyFilter}
+          AND memories_fts MATCH ?
+        ORDER BY bm25(memories_fts), m.relevance DESC, m.updated_at DESC
+        LIMIT ?
+      `);
+
+      const rows = stmt.all(userId, userId, ftsQuery, safeLimit) as Array<{
+        id: string;
+        user_id: string;
+        category: MemoryCategory;
+        content: string;
+        source: string;
+        confidence: number;
+        relevance: number;
+        lifecycle_state: MemoryLifecycleState;
+        privacy_level: MemoryPrivacyLevel;
+        metadata_json: string;
+        created_at: number;
+        updated_at: number;
+      }>;
+
+      for (const r of rows) {
+        ftsRows.push({
+          id: r.id,
+          userId: r.user_id,
+          category: r.category,
+          content: r.content,
+          source: r.source,
+          confidence: r.confidence,
+          relevance: r.relevance,
+          lifecycleState: r.lifecycle_state,
+          privacyLevel: r.privacy_level,
+          metadataJson: r.metadata_json,
+          createdAt: r.created_at,
+          updatedAt: r.updated_at,
+        });
+      }
+    }
+
+    // Hybrid merge with local semantic vector hits
+    if (ftsRows.length >= safeLimit || !queryText.trim()) {
+      return ftsRows;
+    }
+
+    const seen = new Set(ftsRows.map((r) => r.id));
+    const vecHits = new SemanticVectorStore(this.db).searchTopK(
+      userId,
+      'memory',
+      queryText,
+      safeLimit * 2,
+      0.22,
+    );
+    if (vecHits.length === 0) return ftsRows;
+
+    const candidateIds = vecHits.map((h) => h.sourceId).filter((id) => !seen.has(id));
+    if (candidateIds.length === 0) return ftsRows;
+
+    const rowsById = new Map(
+      this.db
+        .select()
+        .from(memories)
+        .where(
+          and(
+            eq(memories.userId, userId),
+            eq(memories.lifecycleState, 'active'),
+            inArray(memories.id, candidateIds),
+          ),
+        )
+        .all()
+        .map((m) => [m.id, m]),
+    );
+
+    const combined = [...ftsRows];
+    for (const hit of vecHits) {
+      if (combined.length >= safeLimit) break;
+      const row = rowsById.get(hit.sourceId);
+      if (!row) continue;
+      if (!options.includeSensitive && row.privacyLevel === 'sensitive') continue;
+      if (seen.has(row.id)) continue;
+      seen.add(row.id);
+      combined.push(row);
+    }
+    return combined;
   }
 
   /**
@@ -238,7 +302,16 @@ export class MemoryService {
       .where(and(eq(memories.id, id), eq(memories.userId, userId)))
       .run();
 
-    return this.getMemoryById(id, userId);
+    const updated = this.getMemoryById(id, userId);
+    if (updated) {
+      const vecStore = new SemanticVectorStore(this.db);
+      if (updated.lifecycleState === 'active') {
+        vecStore.upsert(userId, 'memory', updated.id, updated.content);
+      } else {
+        vecStore.deleteBySource(userId, 'memory', updated.id);
+      }
+    }
+    return updated;
   }
 
   correctMemory(id: string, userId: string, correctedContent: string, source = 'user_correction') {
@@ -255,6 +328,9 @@ export class MemoryService {
       .delete(memories)
       .where(and(eq(memories.id, id), eq(memories.userId, userId)))
       .run();
+    if (res.changes > 0) {
+      new SemanticVectorStore(this.db).deleteBySource(userId, 'memory', id);
+    }
     return res.changes > 0;
   }
 

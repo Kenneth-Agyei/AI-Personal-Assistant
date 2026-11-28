@@ -29,6 +29,7 @@ import {
   repositories,
   researchSessions,
   researchSources,
+  semanticVectors,
   studyPlans,
   tasks,
   users,
@@ -107,6 +108,11 @@ export function exportUserData(db: AssistantDatabase, userId: string) {
     studyPlans: db.select().from(studyPlans).where(eq(studyPlans.userId, userId)).all(),
     flashcards: db.select().from(flashcards).where(eq(flashcards.userId, userId)).all(),
     repositories: db.select().from(repositories).where(eq(repositories.userId, userId)).all(),
+    semanticVectors: db
+      .select()
+      .from(semanticVectors)
+      .where(eq(semanticVectors.userId, userId))
+      .all(),
     financeTransactions: db
       .select()
       .from(financeTransactions)

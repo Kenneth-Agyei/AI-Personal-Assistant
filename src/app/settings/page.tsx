@@ -6,14 +6,15 @@ import { AppShell } from '@/components/shell/AppShell';
 import { Alert, Badge, Button, Card } from '@/components/ui/primitives';
 
 interface ModelOption {
-  provider: 'openai' | 'anthropic' | 'google';
+  provider: 'openai' | 'anthropic' | 'google' | 'ollama';
   model: string;
   label: string;
 }
 
 interface ConsentRow {
-  provider: 'openai' | 'anthropic' | 'google';
+  provider: 'openai' | 'anthropic' | 'google' | 'ollama';
   consented: boolean;
+  localOnly?: boolean;
   disclosureVersion: string;
 }
 
@@ -21,7 +22,7 @@ export default function SettingsPage() {
   const router = useRouter();
   const [name, setName] = useState('');
   const [models, setModels] = useState<ModelOption[]>([]);
-  const [provider, setProvider] = useState<'openai' | 'anthropic' | 'google'>('openai');
+  const [provider, setProvider] = useState<'openai' | 'anthropic' | 'google' | 'ollama'>('openai');
   const [model, setModel] = useState('gpt-4o-mini');
   const [temperature, setTemperature] = useState(0.7);
   const [consents, setConsents] = useState<ConsentRow[]>([]);
@@ -50,7 +51,7 @@ export default function SettingsPage() {
       if (cfgRes.ok) {
         const cfg = (await cfgRes.json()) as {
           config: {
-            provider: 'openai' | 'anthropic' | 'google';
+            provider: 'openai' | 'anthropic' | 'google' | 'ollama';
             model: string;
             temperature: number;
           };
@@ -147,6 +148,39 @@ export default function SettingsPage() {
     URL.revokeObjectURL(url);
   }
 
+  async function importSnapshotFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setError(null);
+    setStatusMsg(null);
+    try {
+      const parsed = JSON.parse(await file.text()) as Record<string, unknown>;
+      const res = await fetch('/api/privacy/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          memories: Array.isArray(parsed.memories) ? parsed.memories : [],
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          people: Array.isArray(parsed.people) ? parsed.people : [],
+          flashcards: Array.isArray(parsed.flashcards) ? parsed.flashcards : [],
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error ?? 'Snapshot import failed');
+        return;
+      }
+      const s = data.summary ?? {};
+      setStatusMsg(
+        `Snapshot synced: +${s.importedMemories ?? 0} memories, +${s.importedTasks ?? 0} tasks, +${s.importedPeople ?? 0} people, +${s.importedFlashcards ?? 0} flashcards.`,
+      );
+    } catch {
+      setError('Invalid JSON export file');
+    } finally {
+      e.target.value = '';
+    }
+  }
+
   async function deleteAccount(e: React.FormEvent) {
     e.preventDefault();
     if (deletePhrase !== 'DELETE MY ACCOUNT') return;
@@ -195,7 +229,7 @@ export default function SettingsPage() {
                   value={`${provider}::${model}`}
                   onChange={(e) => {
                     const [p, m] = e.target.value.split('::');
-                    setProvider(p as 'openai' | 'anthropic' | 'google');
+                    setProvider(p as 'openai' | 'anthropic' | 'google' | 'ollama');
                     setModel(m);
                   }}
                   className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
@@ -234,7 +268,7 @@ export default function SettingsPage() {
             Persistent data stays locally in SQLite. Sending chat messages to hosted providers
             transmits your prompt and up to 5 non-sensitive relevant memories to that provider.
           </p>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {consents.map((c) => (
               <div
                 key={c.provider}
@@ -243,16 +277,22 @@ export default function SettingsPage() {
                 <div>
                   <p className="font-medium capitalize text-slate-900">{c.provider}</p>
                   <Badge tone={c.consented ? 'success' : 'neutral'}>
-                    {c.consented ? 'Consented' : 'Not consented'}
+                    {c.localOnly
+                      ? 'Local Only (No Egress)'
+                      : c.consented
+                        ? 'Consented'
+                        : 'Not consented'}
                   </Badge>
                 </div>
-                <Button
-                  size="sm"
-                  variant={c.consented ? 'secondary' : 'primary'}
-                  onClick={() => toggleConsent(c.provider, c.consented)}
-                >
-                  {c.consented ? 'Revoke' : 'Grant'}
-                </Button>
+                {c.localOnly ? null : (
+                  <Button
+                    size="sm"
+                    variant={c.consented ? 'secondary' : 'primary'}
+                    onClick={() => toggleConsent(c.provider, c.consented)}
+                  >
+                    {c.consented ? 'Revoke' : 'Grant'}
+                  </Button>
+                )}
               </div>
             ))}
           </div>
@@ -293,9 +333,20 @@ export default function SettingsPage() {
                   Download a complete JSON copy of your local SQLite profile, conversations,
                   memories, tasks, calendar events, and audit logs.
                 </p>
-                <Button type="button" variant="secondary" onClick={exportData}>
-                  Export My Data (JSON)
-                </Button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button type="button" variant="secondary" onClick={exportData}>
+                    Export My Data (JSON)
+                  </Button>
+                  <label className="inline-flex min-h-[40px] cursor-pointer items-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 hover:bg-slate-50">
+                    Sync / Import JSON Snapshot
+                    <input
+                      type="file"
+                      accept=".json,application/json"
+                      onChange={importSnapshotFile}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
               </div>
 
               <form onSubmit={deleteAccount} className="border-t border-slate-200 pt-4">

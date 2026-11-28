@@ -1,6 +1,7 @@
 'use client';
 
-import { Cake, Mail, MessageSquare, Trash2, UserPlus } from 'lucide-react';
+import { Cake, Mail, MessageSquare, Send, ShieldAlert, Trash2, UserPlus } from 'lucide-react';
+import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import { AppShell } from '@/components/shell/AppShell';
 import { Alert, Badge, Button, Card, EmptyState } from '@/components/ui/primitives';
@@ -158,6 +159,30 @@ export default function PeoplePage() {
     await refresh();
   }
 
+  const [sendFeedback, setSendFeedback] = useState<string | null>(null);
+
+  async function requestSendDraft(id: string) {
+    setError(null);
+    setSendFeedback(null);
+    const res = await fetch(`/api/messages/drafts/${id}/send`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 202 && data.status === 'approval_required') {
+      setSendFeedback(
+        `Tier-2 send approval queued (${data.approval?.id}). Confirm it in Approvals to dispatch.`,
+      );
+      return;
+    }
+    if (!res.ok) {
+      setError(data.error ?? 'Failed to request draft send');
+      return;
+    }
+    await refresh();
+  }
+
   return (
     <AppShell
       title="People & Communication Drafts"
@@ -165,6 +190,18 @@ export default function PeoplePage() {
     >
       <div className="space-y-6">
         {error ? <Alert tone="danger">{error}</Alert> : null}
+        {sendFeedback ? (
+          <Alert tone="warning">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5">
+                <ShieldAlert className="h-4 w-4" /> {sendFeedback}
+              </span>
+              <Link href="/approvals" className="font-semibold underline">
+                Open Approvals
+              </Link>
+            </div>
+          </Alert>
+        ) : null}
 
         <Alert tone="info">
           Communication safety: drafts created here stay local in status <strong>draft</strong> so
@@ -348,11 +385,23 @@ export default function PeoplePage() {
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <Badge tone="primary">{d.channel}</Badge>
+                        <Badge tone={d.status === 'sent' ? 'success' : 'neutral'}>{d.status}</Badge>
                         <span className="font-medium text-slate-900">{d.recipient}</span>
                       </div>
-                      <Button size="sm" variant="ghost" onClick={() => deleteDraft(d.id)}>
-                        <Trash2 className="h-4 w-4 text-slate-500" />
-                      </Button>
+                      <div className="flex items-center gap-1">
+                        {d.status !== 'sent' ? (
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={() => requestSendDraft(d.id)}
+                          >
+                            <Send className="h-3.5 w-3.5" /> Send (Tier-2)
+                          </Button>
+                        ) : null}
+                        <Button size="sm" variant="ghost" onClick={() => deleteDraft(d.id)}>
+                          <Trash2 className="h-4 w-4 text-slate-500" />
+                        </Button>
+                      </div>
                     </div>
                     {d.subject ? (
                       <p className="mt-1 text-xs font-semibold text-slate-700">{d.subject}</p>

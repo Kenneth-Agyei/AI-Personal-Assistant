@@ -377,6 +377,28 @@ const financeAddTransactionTool = defineTool({
   },
 });
 
+const messageSendDraftTool = defineTool({
+  name: 'message_send_draft',
+  description:
+    'Dispatch an approved email or WhatsApp draft via configured connector (strictly requires explicit user confirmation).',
+  version: '1.0.0',
+  riskTier: 'confirm',
+  policyReason: 'External communication dispatch requires explicit Tier-2 user confirmation',
+  inputSchema: z.object({
+    draftId: z.string().trim().min(1),
+  }),
+  summarizeArgs: (input) => `Send message draft ${input.draftId}`,
+  execute: async (ctx, input) => {
+    const svc = new CommunicationService(ctx.db);
+    return svc.sendDraft(ctx.userId, input.draftId);
+  },
+  verify: (ctx, input) => {
+    return new CommunicationService(ctx.db)
+      .listDrafts(ctx.userId)
+      .some((d) => d.id === input.draftId && d.status === 'sent');
+  },
+});
+
 const CONTRACTS: AnyToolContract[] = [
   memorySearchTool,
   tasksListTool,
@@ -392,6 +414,7 @@ const CONTRACTS: AnyToolContract[] = [
   calendarCreateEventTool,
   researchCreateSessionTool,
   messageCreateDraftTool,
+  messageSendDraftTool,
   missionCreateTool,
   financeAddTransactionTool,
   externalWebFetchTool,
