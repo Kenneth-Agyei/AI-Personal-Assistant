@@ -3,8 +3,10 @@ import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { approvals } from '@/db/schema';
 import { CalendarService } from '@/modules/calendar/service';
+import { FileService } from '@/modules/files/service';
 import { MemoryService } from '@/modules/memory/service';
 import { ProductivityService } from '@/modules/productivity/service';
+import { ResearchService } from '@/modules/research/service';
 import {
   executeToolThroughGateway,
   type GatewayExecutionResult,
@@ -205,14 +207,53 @@ const externalWebFetchTool = defineTool({
   },
 });
 
+const filesSearchTool = defineTool({
+  name: 'files_search',
+  description: 'Search indexed text chunks inside the user’s uploaded files (bounded read).',
+  version: '1.0.0',
+  riskTier: 'read',
+  policyReason: 'Bounded local file-chunk search',
+  inputSchema: z.object({
+    query: z.string().trim().min(1).max(200),
+    limit: z.number().int().min(1).max(10).optional(),
+  }),
+  summarizeArgs: (input) => `Search uploaded files for "${input.query}"`,
+  execute: (ctx, input) => {
+    const svc = new FileService(ctx.db, ctx.sqlite);
+    return svc.searchChunks(ctx.userId, input.query, input.limit ?? 5);
+  },
+});
+
+const researchCreateSessionTool = defineTool({
+  name: 'research_create_session',
+  description: 'Create a structured research session (requires user confirmation).',
+  version: '1.0.0',
+  riskTier: 'confirm',
+  policyReason: 'Creating persistent research sessions requires user confirmation',
+  inputSchema: z.object({
+    title: z.string().trim().min(1).max(200),
+    question: z.string().trim().min(1).max(1000),
+  }),
+  summarizeArgs: (input) => `Create research session "${input.title}"`,
+  execute: (ctx, input) => {
+    const svc = new ResearchService(ctx.db);
+    return svc.createSession(ctx.userId, input);
+  },
+  verify: (ctx, _input, output) => {
+    return new ResearchService(ctx.db).getSessionWithSources(output.id, ctx.userId) !== null;
+  },
+});
+
 const CONTRACTS: AnyToolContract[] = [
   memorySearchTool,
   tasksListTool,
   calendarListEventsTool,
   remindersListTool,
+  filesSearchTool,
   memoryCreateTool,
   taskCreateTool,
   calendarCreateEventTool,
+  researchCreateSessionTool,
   externalWebFetchTool,
 ];
 

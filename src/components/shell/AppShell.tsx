@@ -1,9 +1,12 @@
 'use client';
 
 import {
+  Bell,
+  BookOpen,
   Brain,
   Calendar,
   CheckSquare,
+  FolderOpen,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -34,6 +37,9 @@ const PRIMARY_NAV = [
 ];
 
 const SECONDARY_NAV = [
+  { href: '/files', label: 'Files', icon: FolderOpen },
+  { href: '/research', label: 'Research', icon: BookOpen },
+  { href: '/notifications', label: 'Notifications', icon: Bell },
   { href: '/approvals', label: 'Approvals & Audit', icon: ShieldCheck },
   { href: '/settings', label: 'Settings & Privacy', icon: Settings },
 ];

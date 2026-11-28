@@ -293,3 +293,108 @@ export const reminders = sqliteTable(
   },
   (table) => [index('idx_reminders_user_time').on(table.userId, table.reminderTime)],
 );
+
+export const files = sqliteTable(
+  'files',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    originalName: text('original_name').notNull(),
+    mimeType: text('mime_type').notNull(),
+    sizeBytes: integer('size_bytes').notNull(),
+    storagePath: text('storage_path').notNull(),
+    sha256: text('sha256').notNull(),
+    extractionStatus: text('extraction_status', {
+      enum: ['extracted', 'unsupported_binary', 'failed'],
+    }).notNull(),
+    summary: text('summary'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_files_user_created').on(table.userId, table.createdAt)],
+);
+
+export const documentChunks = sqliteTable(
+  'document_chunks',
+  {
+    id: text('id').primaryKey(),
+    fileId: text('file_id')
+      .notNull()
+      .references(() => files.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    chunkIndex: integer('chunk_index').notNull(),
+    content: text('content').notNull(),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [
+    index('idx_document_chunks_file').on(table.fileId, table.chunkIndex),
+    index('idx_document_chunks_user').on(table.userId),
+  ],
+);
+
+export const researchSessions = sqliteTable(
+  'research_sessions',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    question: text('question').notNull(),
+    status: text('status', { enum: ['draft', 'active', 'completed'] })
+      .notNull()
+      .default('active'),
+    reportMarkdown: text('report_markdown'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_research_sessions_user_updated').on(table.userId, table.updatedAt)],
+);
+
+export const researchSources = sqliteTable(
+  'research_sources',
+  {
+    id: text('id').primaryKey(),
+    sessionId: text('session_id')
+      .notNull()
+      .references(() => researchSessions.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    sourceType: text('source_type', { enum: ['url', 'file', 'note'] }).notNull(),
+    url: text('url'),
+    fileId: text('file_id').references(() => files.id, { onDelete: 'set null' }),
+    excerpt: text('excerpt').notNull(),
+    reliability: text('reliability', { enum: ['primary', 'secondary', 'unverified'] })
+      .notNull()
+      .default('secondary'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_research_sources_session').on(table.sessionId)],
+);
+
+export const notifications = sqliteTable(
+  'notifications',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    body: text('body').notNull(),
+    priority: text('priority', { enum: ['critical', 'important', 'normal', 'low'] })
+      .notNull()
+      .default('normal'),
+    channel: text('channel', { enum: ['in_app', 'email', 'push'] })
+      .notNull()
+      .default('in_app'),
+    readAt: integer('read_at', { mode: 'number' }),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_notifications_user_created').on(table.userId, table.createdAt)],
+);

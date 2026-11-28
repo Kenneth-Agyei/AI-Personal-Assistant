@@ -5,13 +5,17 @@ import {
   auditEvents,
   calendarEvents,
   conversations,
+  files,
   goals,
   habits,
   memories,
   messages,
   modelConfigs,
+  notifications,
   providerConsents,
   reminders,
+  researchSessions,
+  researchSources,
   tasks,
   users,
 } from '@/db/schema';
@@ -63,6 +67,18 @@ export function exportUserData(db: AssistantDatabase, userId: string) {
     habits: db.select().from(habits).where(eq(habits.userId, userId)).all(),
     calendarEvents: db.select().from(calendarEvents).where(eq(calendarEvents.userId, userId)).all(),
     reminders: db.select().from(reminders).where(eq(reminders.userId, userId)).all(),
+    files: db.select().from(files).where(eq(files.userId, userId)).all(),
+    researchSessions: db
+      .select()
+      .from(researchSessions)
+      .where(eq(researchSessions.userId, userId))
+      .all(),
+    researchSources: db
+      .select()
+      .from(researchSources)
+      .where(eq(researchSources.userId, userId))
+      .all(),
+    notifications: db.select().from(notifications).where(eq(notifications.userId, userId)).all(),
     approvals: db.select().from(approvals).where(eq(approvals.userId, userId)).all(),
     auditEvents: db.select().from(auditEvents).where(eq(auditEvents.userId, userId)).all(),
   };

@@ -13,7 +13,7 @@ A secure, local-first, modular, proactive Personal AI Operating System ("Kenny A
 - **Security Backbone:** Server-side `HttpOnly` SHA-256-hashed sessions, `scrypt` password hashing, AES-256-GCM credential helper (`src/core/security/encryption.ts`), Zod input validation, centralized Tool Gateway (`Permit / Confirm / Block`), Tier-2 single-use session-bound approvals (canonical-argument SHA-256 hash, 5-minute TTL), explicit hosted-provider prompt-egress consent, and immutable audit logging (`audit_events`).
 
 ## Current Status
-**MVP PHASES 0–6 COMPLETE — Local-First Core, Security Firewall, Memory, Productivity, Calendar & UI Verified.**
+**PHASES 0–7.2 COMPLETE — Core MVP + Security Hardening + Files, Research, Notifications & Google Calendar OAuth.**
 - **Backup snapshot:** Pre-reorg Aider state preserved on branch `archive/aider-baseline-2026-11-28` and tag `pre-reorg-aider-2026-11-28`.
 - **Active branch:** `reorg/local-first-foundation` (`main` untouched at `3931b81`).
 
@@ -29,8 +29,10 @@ A secure, local-first, modular, proactive Personal AI Operating System ("Kenny A
 - **Phase 2:** Vercel AI SDK gateway (`openai`, `anthropic`, `google`), model catalog/config, Tool Gateway (`Permit / Confirm / Block` + verification), bounded context orchestrator, and streaming `/api/assistant/chat`.
 - **Phase 3:** Memory CRUD, SQLite FTS5 search (`memories_fts`), duplicate/conflict detection, user correction/deletion, and bounded non-sensitive context retrieval (`<= 5`).
 - **Phase 4:** Tasks, Goals, Habits, Calendar Events (with overlap conflict detection), Reminders, and Privacy Export / Account Deletion.
-- **Phase 5:** Finalized MVP design tokens (`docs/04-design/DESIGN_SYSTEM.md`), responsive desktop + 375px mobile `AppShell`, and screens (`/login`, `/register`, `/`, `/assistant`, `/tasks`, `/calendar`, `/memory`, `/approvals`, `/settings`).
-- **Phase 6:** Unit & SQLite integration suite passing (7 test files, 24 tests), ESLint/TypeScript strict checks clean, and production `next build` verified.
+- **Phase 5:** Finalized MVP design tokens (`docs/04-design/DESIGN_SYSTEM.md`), responsive desktop + 375px mobile `AppShell`, and core screens.
+- **Phase 6:** Prompt-injection, export redaction, and HTTP auth boundary tests (`security-hardening.test.ts`), ESLint/TypeScript strict checks, and production build.
+- **Phase 7.1–7.2:** File Intelligence (local upload, text chunking, SQLite FTS5 `document_chunks_fts`, `/files`), Research Workspace (`research_sessions`, `research_sources`, cited Markdown report compiler, `/research`), In-App Notifications (`/notifications`), and Google Calendar OAuth + AES-256-GCM token storage + event sync (`/calendar`).
 
-## Known Scope Boundaries (Deferred to Phase 7+)
-- Vector embeddings / semantic similarity search (`sqlite-vec`), knowledge graph edges, external OAuth sync (Google Calendar, Gmail, WhatsApp), voice interface, file intelligence, learning/developer/finance modules, missions/automations, and native mobile client.
+## Next (Phase 7.3+)
+- Agents, Missions & Automations (`Trigger -> Conditions -> AI Decision -> Approval -> Action -> Verification -> Audit`).
+- Email/WhatsApp/Birthdays, Learning, Developer, Finance, Voice, Optional Vector Search & Mobile/Sync.

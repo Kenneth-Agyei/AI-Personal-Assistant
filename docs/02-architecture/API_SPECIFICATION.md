@@ -13,10 +13,14 @@
 - `/api/memory` — `GET`, `POST`, `GET /search`, `GET/PUT/DELETE /[id]`, `POST /[id]/correct`
 - `/api/productivity` — `tasks` (`GET`, `POST`, `PATCH/DELETE /[id]`), `goals` (`GET`, `POST`, `PATCH/DELETE /[id]`), `habits` (`GET`, `POST`, `PATCH/DELETE /[id]`)
 - `/api/calendar` — `events` (`GET`, `POST`, `GET /conflict`, `GET/PATCH/DELETE /[id]`), `reminders` (`GET`, `POST`, `PATCH/DELETE /[id]`)
+- `/api/integrations/google-calendar` — `GET` status, `DELETE` disconnect, `GET /connect`, `GET /callback`, `POST /sync`
+- `/api/files` — `GET`, `POST` (multipart upload + text chunking), `GET /search`, `GET/DELETE /[id]`
+- `/api/research` — `GET`, `POST`, `GET/DELETE /[id]`, `POST /[id]/sources`, `POST /[id]/compile`
+- `/api/notifications` — `GET`, `POST`, `PATCH` (mark all read), `PATCH/DELETE /[id]`
 - `/api/privacy` — `GET /export` (JSON data export), `DELETE /account` (confirmed cascade deletion)
 
-## Planned Phase 7+ Route Groups
-`/api/people`, `/api/projects`, `/api/notifications`, `/api/files`, `/api/research`, `/api/learning`, `/api/developer`, `/api/automations`, `/api/missions`, `/api/integrations`.
+## Planned Phase 7.3+ Route Groups
+`/api/people`, `/api/projects`, `/api/learning`, `/api/developer`, `/api/automations`, `/api/missions`, `/api/finance`.
 
 ## Requirements
 - Validate every request body with Zod (`parseJsonBody`).

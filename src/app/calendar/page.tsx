@@ -33,16 +33,30 @@ export default function CalendarPage() {
   const [remTime, setRemTime] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [googleConfigured, setGoogleConfigured] = useState(false);
+  const [googleConnectedEmail, setGoogleConnectedEmail] = useState<string | null>(null);
+  const [googleConnected, setGoogleConnected] = useState(false);
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
 
   const fetchCalendar = useCallback(async () => {
-    const [eRes, rRes] = await Promise.all([
+    const [eRes, rRes, gRes] = await Promise.all([
       fetch('/api/calendar/events', { cache: 'no-store' }),
       fetch('/api/calendar/reminders', { cache: 'no-store' }),
+      fetch('/api/integrations/google-calendar', { cache: 'no-store' }),
     ]);
     if (!eRes.ok || !rRes.ok) throw new Error('Failed to load calendar');
     const [eData, rData] = await Promise.all([eRes.json(), rRes.json()]);
     setEvents(eData.events ?? []);
     setReminders(rData.reminders ?? []);
+    if (gRes.ok) {
+      const gData = (await gRes.json()) as {
+        configured: boolean;
+        connection: { accountEmail: string | null } | null;
+      };
+      setGoogleConfigured(gData.configured);
+      setGoogleConnected(Boolean(gData.connection));
+      setGoogleConnectedEmail(gData.connection?.accountEmail ?? null);
+    }
   }, []);
 
   const loadCalendar = useCallback(async () => {
@@ -61,15 +75,25 @@ export default function CalendarPage() {
     let active = true;
     async function run() {
       try {
-        const [eRes, rRes] = await Promise.all([
+        const [eRes, rRes, gRes] = await Promise.all([
           fetch('/api/calendar/events', { cache: 'no-store' }),
           fetch('/api/calendar/reminders', { cache: 'no-store' }),
+          fetch('/api/integrations/google-calendar', { cache: 'no-store' }),
         ]);
         if (!eRes.ok || !rRes.ok) throw new Error('Failed to load calendar');
         const [eData, rData] = await Promise.all([eRes.json(), rRes.json()]);
         if (!active) return;
         setEvents(eData.events ?? []);
         setReminders(rData.reminders ?? []);
+        if (gRes.ok) {
+          const gData = (await gRes.json()) as {
+            configured: boolean;
+            connection: { accountEmail: string | null } | null;
+          };
+          setGoogleConfigured(gData.configured);
+          setGoogleConnected(Boolean(gData.connection));
+          setGoogleConnectedEmail(gData.connection?.accountEmail ?? null);
+        }
       } catch (err) {
         if (active) setError(err instanceof Error ? err.message : 'Unable to load calendar');
       } finally {
@@ -81,6 +105,25 @@ export default function CalendarPage() {
       active = false;
     };
   }, []);
+
+  async function syncGoogle() {
+    setError(null);
+    setSyncMessage(null);
+    const res = await fetch('/api/integrations/google-calendar/sync', { method: 'POST' });
+    const data = (await res.json()) as { imported?: number; error?: string };
+    if (!res.ok) {
+      setError(data.error ?? 'Google Calendar sync failed');
+      return;
+    }
+    setSyncMessage(`Imported ${data.imported ?? 0} event(s) from Google Calendar.`);
+    loadCalendar();
+  }
+
+  async function disconnectGoogle() {
+    await fetch('/api/integrations/google-calendar', { method: 'DELETE' });
+    setGoogleConnected(false);
+    setGoogleConnectedEmail(null);
+  }
 
   async function checkConflicts() {
     setConflictWarning(null);
@@ -175,7 +218,42 @@ export default function CalendarPage() {
     >
       <div className="space-y-6">
         {error ? <Alert tone="danger">{error}</Alert> : null}
+        {syncMessage ? <Alert tone="success">{syncMessage}</Alert> : null}
         {conflictWarning ? <Alert tone="warning">{conflictWarning}</Alert> : null}
+
+        <Card>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-semibold text-slate-900">Google Calendar Integration</h2>
+              <p className="text-xs text-slate-500">
+                {googleConnected
+                  ? `Connected${googleConnectedEmail ? ` (${googleConnectedEmail})` : ''} — tokens encrypted at rest with AES-256-GCM.`
+                  : googleConfigured
+                    ? 'OAuth credentials detected. Connect to sync upcoming events locally.'
+                    : 'Set GOOGLE_CALENDAR_CLIENT_ID and GOOGLE_CALENDAR_CLIENT_SECRET in .env.local to enable.'}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {googleConnected ? (
+                <>
+                  <Button size="sm" onClick={syncGoogle}>
+                    Sync Events
+                  </Button>
+                  <Button size="sm" variant="secondary" onClick={disconnectGoogle}>
+                    Disconnect
+                  </Button>
+                </>
+              ) : googleConfigured ? (
+                <a
+                  href="/api/integrations/google-calendar/connect"
+                  className="inline-flex min-h-[36px] items-center rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+                >
+                  Connect Google Calendar
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </Card>
 
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
