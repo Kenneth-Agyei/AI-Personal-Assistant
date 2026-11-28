@@ -13,7 +13,7 @@ A secure, local-first, modular, proactive Personal AI Operating System ("Kenny A
 - **Security Backbone:** Server-side `HttpOnly` SHA-256-hashed sessions, `scrypt` password hashing, AES-256-GCM credential helper (`src/core/security/encryption.ts`), Zod input validation, centralized Tool Gateway (`Permit / Confirm / Block`), Tier-2 single-use session-bound approvals (canonical-argument SHA-256 hash, 5-minute TTL), explicit hosted-provider prompt-egress consent, and immutable audit logging (`audit_events`).
 
 ## Current Status
-**PHASES 0–7.2 COMPLETE — Core MVP + Security Hardening + Files, Research, Notifications & Google Calendar OAuth.**
+**PHASES 0–7.3+ COMPLETE — Full Personal AI Operating System Foundation Implemented & Verified Locally.**
 - **Backup snapshot:** Pre-reorg Aider state preserved on branch `archive/aider-baseline-2026-11-28` and tag `pre-reorg-aider-2026-11-28`.
 - **Active branch:** `reorg/local-first-foundation` (`main` untouched at `3931b81`).
 
@@ -32,7 +32,9 @@ A secure, local-first, modular, proactive Personal AI Operating System ("Kenny A
 - **Phase 5:** Finalized MVP design tokens (`docs/04-design/DESIGN_SYSTEM.md`), responsive desktop + 375px mobile `AppShell`, and core screens.
 - **Phase 6:** Prompt-injection, export redaction, and HTTP auth boundary tests (`security-hardening.test.ts`), ESLint/TypeScript strict checks, and production build.
 - **Phase 7.1–7.2:** File Intelligence (local upload, text chunking, SQLite FTS5 `document_chunks_fts`, `/files`), Research Workspace (`research_sessions`, `research_sources`, cited Markdown report compiler, `/research`), In-App Notifications (`/notifications`), and Google Calendar OAuth + AES-256-GCM token storage + event sync (`/calendar`).
+- **Phase 7.3+ (Personal OS Completion):** People/Contacts, upcoming birthday detection & non-sending Email/WhatsApp drafts (`/people`), Outcome Missions & Milestones (`/missions`), Trigger-to-Audit Automation Engine with dry-run simulation & Tier-2 approvals (`/automations`), Bounded Specialist Agent Directory & Dispatcher (`/agents`), Learning Study Plans & Spaced-Repetition Flashcards (`/learning`), Bounded Read-Only Developer Repository Workspace (`/developer`), Local Finance Ledger, Budgets, Bills & Savings Goals (`/finance`), Proactive Daily Briefing & Workload Insights (`/api/briefing` on `/`), and Browser Push-to-Talk STT + Read-Aloud TTS Voice controls on `/assistant` (`drizzle/0003_strong_archangel.sql`, 34 tables total).
 
-## Next (Phase 7.3+)
-- Agents, Missions & Automations (`Trigger -> Conditions -> AI Decision -> Approval -> Action -> Verification -> Audit`).
-- Email/WhatsApp/Birthdays, Learning, Developer, Finance, Voice, Optional Vector Search & Mobile/Sync.
+## Next (Optional Future Enhancements)
+- Optional local vector embeddings (`sqlite-vec`) / local Ollama inference provider.
+- Live third-party transport connectors (Gmail send / WhatsApp Cloud API) gated by explicit Tier-2 per-message approval.
+- Cross-device encrypted sync or dedicated React Native / mobile client.

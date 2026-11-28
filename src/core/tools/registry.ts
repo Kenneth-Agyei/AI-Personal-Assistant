@@ -3,8 +3,12 @@ import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { approvals } from '@/db/schema';
 import { CalendarService } from '@/modules/calendar/service';
+import { CommunicationService } from '@/modules/communication/service';
 import { FileService } from '@/modules/files/service';
+import { FinanceService } from '@/modules/finance/service';
+import { LearningService } from '@/modules/learning/service';
 import { MemoryService } from '@/modules/memory/service';
+import { MissionService } from '@/modules/missions/service';
 import { ProductivityService } from '@/modules/productivity/service';
 import { ResearchService } from '@/modules/research/service';
 import {
@@ -244,16 +248,152 @@ const researchCreateSessionTool = defineTool({
   },
 });
 
+const peopleBirthdaysTool = defineTool({
+  name: 'people_birthdays',
+  description: 'List contacts with upcoming birthdays within the specified number of days.',
+  version: '1.0.0',
+  riskTier: 'read',
+  policyReason: 'Bounded local contact birthday lookup',
+  inputSchema: z.object({
+    daysAhead: z.number().int().min(1).max(365).optional(),
+  }),
+  summarizeArgs: (input) => `List birthdays in next ${input.daysAhead ?? 30} days`,
+  execute: (ctx, input) => {
+    const svc = new CommunicationService(ctx.db);
+    return svc.getUpcomingBirthdays(ctx.userId, input.daysAhead ?? 30);
+  },
+});
+
+const missionsListTool = defineTool({
+  name: 'missions_list',
+  description: 'List active and completed multi-step missions with milestones.',
+  version: '1.0.0',
+  riskTier: 'read',
+  policyReason: 'Bounded local read of user missions',
+  inputSchema: z.object({}),
+  summarizeArgs: () => 'List user missions',
+  execute: (ctx) => {
+    const svc = new MissionService(ctx.db);
+    return svc.listMissions(ctx.userId);
+  },
+});
+
+const learningDueFlashcardsTool = defineTool({
+  name: 'learning_due_flashcards',
+  description: 'List flashcards currently due for spaced-repetition review.',
+  version: '1.0.0',
+  riskTier: 'read',
+  policyReason: 'Bounded local read of due flashcards',
+  inputSchema: z.object({}),
+  summarizeArgs: () => 'List due flashcards',
+  execute: (ctx) => {
+    const svc = new LearningService(ctx.db);
+    return svc.getDueFlashcards(ctx.userId);
+  },
+});
+
+const financeOverviewTool = defineTool({
+  name: 'finance_overview',
+  description: 'Read local finance summary (totals, budgets, unpaid bills, savings goals).',
+  version: '1.0.0',
+  riskTier: 'read',
+  policyReason: 'Bounded local read-only financial summary',
+  inputSchema: z.object({}),
+  summarizeArgs: () => 'Summarize local finance overview',
+  execute: (ctx) => {
+    const svc = new FinanceService(ctx.db);
+    return svc.getOverview(ctx.userId);
+  },
+});
+
+const messageCreateDraftTool = defineTool({
+  name: 'message_create_draft',
+  description:
+    'Create an email or WhatsApp message draft without sending (requires user confirmation).',
+  version: '1.0.0',
+  riskTier: 'confirm',
+  policyReason: 'Creating communication drafts requires user confirmation',
+  inputSchema: z.object({
+    personId: z.string().trim().min(1).optional(),
+    channel: z.enum(['email', 'whatsapp']),
+    recipient: z.string().trim().min(1).max(200),
+    subject: z.string().trim().max(200).optional(),
+    body: z.string().trim().min(1).max(4000),
+  }),
+  summarizeArgs: (input) => `Create ${input.channel} draft for ${input.recipient}`,
+  execute: (ctx, input) => {
+    const svc = new CommunicationService(ctx.db);
+    return svc.createDraft(ctx.userId, input);
+  },
+  verify: (ctx, _input, output) => {
+    return new CommunicationService(ctx.db).listDrafts(ctx.userId).some((d) => d.id === output.id);
+  },
+});
+
+const missionCreateTool = defineTool({
+  name: 'mission_create',
+  description: 'Create a new outcome-driven mission (requires user confirmation).',
+  version: '1.0.0',
+  riskTier: 'confirm',
+  policyReason: 'Creating persistent missions requires user confirmation',
+  inputSchema: z.object({
+    title: z.string().trim().min(1).max(200),
+    outcome: z.string().trim().min(1).max(2000),
+    targetDate: z.number().int().optional(),
+  }),
+  summarizeArgs: (input) => `Create mission "${input.title}"`,
+  execute: (ctx, input) => {
+    const svc = new MissionService(ctx.db);
+    return svc.createMission(ctx.userId, input);
+  },
+  verify: (ctx, _input, output) => {
+    return new MissionService(ctx.db).listMissions(ctx.userId).some((m) => m.id === output.id);
+  },
+});
+
+const financeAddTransactionTool = defineTool({
+  name: 'finance_add_transaction',
+  description:
+    'Log a personal expense or income entry in local records (requires user confirmation).',
+  version: '1.0.0',
+  riskTier: 'confirm',
+  policyReason: 'Financial record mutations require user confirmation',
+  inputSchema: z.object({
+    kind: z.enum(['expense', 'income']),
+    category: z.string().trim().min(1).max(100),
+    amountCents: z.number().int().positive(),
+    description: z.string().trim().min(1).max(300),
+  }),
+  summarizeArgs: (input) =>
+    `Record ${input.kind} $${(input.amountCents / 100).toFixed(2)} (${input.category})`,
+  execute: (ctx, input) => {
+    const svc = new FinanceService(ctx.db);
+    return svc.addTransaction(ctx.userId, input);
+  },
+  verify: (ctx, _input, output) => {
+    return new FinanceService(ctx.db)
+      .getOverview(ctx.userId)
+      .transactions.some((t) => t.id === output.id);
+  },
+});
+
 const CONTRACTS: AnyToolContract[] = [
   memorySearchTool,
   tasksListTool,
   calendarListEventsTool,
   remindersListTool,
   filesSearchTool,
+  peopleBirthdaysTool,
+  missionsListTool,
+  learningDueFlashcardsTool,
+  financeOverviewTool,
   memoryCreateTool,
   taskCreateTool,
   calendarCreateEventTool,
   researchCreateSessionTool,
+  messageCreateDraftTool,
+  missionCreateTool,
+  financeAddTransactionTool,
   externalWebFetchTool,
 ];
 

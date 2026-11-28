@@ -398,3 +398,263 @@ export const notifications = sqliteTable(
   },
   (table) => [index('idx_notifications_user_created').on(table.userId, table.createdAt)],
 );
+
+export const people = sqliteTable(
+  'people',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    relationship: text('relationship').notNull().default('contact'),
+    email: text('email'),
+    phone: text('phone'),
+    birthday: text('birthday'),
+    notes: text('notes'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_people_user_name').on(table.userId, table.name)],
+);
+
+export const messageDrafts = sqliteTable(
+  'message_drafts',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    personId: text('person_id').references(() => people.id, { onDelete: 'set null' }),
+    channel: text('channel', { enum: ['email', 'whatsapp'] }).notNull(),
+    recipient: text('recipient').notNull(),
+    subject: text('subject'),
+    body: text('body').notNull(),
+    status: text('status', { enum: ['draft', 'approved_to_send', 'sent'] })
+      .notNull()
+      .default('draft'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_message_drafts_user').on(table.userId, table.createdAt)],
+);
+
+export const missions = sqliteTable(
+  'missions',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    outcome: text('outcome').notNull(),
+    status: text('status', { enum: ['active', 'completed', 'blocked', 'archived'] })
+      .notNull()
+      .default('active'),
+    progress: real('progress').notNull().default(0),
+    targetDate: integer('target_date', { mode: 'number' }),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_missions_user_status').on(table.userId, table.status)],
+);
+
+export const missionMilestones = sqliteTable(
+  'mission_milestones',
+  {
+    id: text('id').primaryKey(),
+    missionId: text('mission_id')
+      .notNull()
+      .references(() => missions.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    status: text('status', { enum: ['pending', 'in_progress', 'completed'] })
+      .notNull()
+      .default('pending'),
+    orderIndex: integer('order_index').notNull().default(0),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_mission_milestones_mission').on(table.missionId, table.orderIndex)],
+);
+
+export const automations = sqliteTable(
+  'automations',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    triggerType: text('trigger_type', {
+      enum: ['manual', 'schedule', 'task_overdue', 'birthday', 'calendar_conflict'],
+    }).notNull(),
+    conditionSummary: text('condition_summary').notNull(),
+    actionTool: text('action_tool').notNull(),
+    actionArgsJson: text('action_args_json').notNull().default('{}'),
+    requiresApproval: integer('requires_approval', { mode: 'boolean' }).notNull().default(true),
+    enabled: integer('enabled', { mode: 'boolean' }).notNull().default(true),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_automations_user').on(table.userId)],
+);
+
+export const automationRuns = sqliteTable(
+  'automation_runs',
+  {
+    id: text('id').primaryKey(),
+    automationId: text('automation_id')
+      .notNull()
+      .references(() => automations.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    mode: text('mode', { enum: ['dry_run', 'live'] }).notNull(),
+    status: text('status', {
+      enum: ['simulated', 'approval_required', 'executed', 'failed'],
+    }).notNull(),
+    summary: text('summary').notNull(),
+    approvalId: text('approval_id'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_automation_runs_automation').on(table.automationId, table.createdAt)],
+);
+
+export const agentRuns = sqliteTable(
+  'agent_runs',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    agentKey: text('agent_key').notNull(),
+    goal: text('goal').notNull(),
+    status: text('status', { enum: ['completed', 'approval_required', 'failed'] }).notNull(),
+    outputSummary: text('output_summary').notNull(),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_agent_runs_user').on(table.userId, table.createdAt)],
+);
+
+export const studyPlans = sqliteTable(
+  'study_plans',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    topic: text('topic').notNull(),
+    targetDate: integer('target_date', { mode: 'number' }),
+    progress: real('progress').notNull().default(0),
+    weakTopicsJson: text('weak_topics_json').notNull().default('[]'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_study_plans_user').on(table.userId)],
+);
+
+export const flashcards = sqliteTable(
+  'flashcards',
+  {
+    id: text('id').primaryKey(),
+    planId: text('plan_id').references(() => studyPlans.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    front: text('front').notNull(),
+    back: text('back').notNull(),
+    intervalDays: integer('interval_days').notNull().default(1),
+    repetitions: integer('repetitions').notNull().default(0),
+    nextReviewAt: integer('next_review_at', { mode: 'number' }).notNull(),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_flashcards_user_review').on(table.userId, table.nextReviewAt)],
+);
+
+export const repositories = sqliteTable(
+  'repositories',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    localPath: text('local_path').notNull(),
+    defaultBranch: text('default_branch').notNull().default('main'),
+    notes: text('notes'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_repositories_user').on(table.userId)],
+);
+
+export const financeTransactions = sqliteTable(
+  'finance_transactions',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    kind: text('kind', { enum: ['expense', 'income'] }).notNull(),
+    category: text('category').notNull(),
+    amountCents: integer('amount_cents').notNull(),
+    currency: text('currency').notNull().default('USD'),
+    description: text('description').notNull(),
+    occurredAt: integer('occurred_at', { mode: 'number' }).notNull(),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_finance_tx_user_occurred').on(table.userId, table.occurredAt)],
+);
+
+export const financeBudgets = sqliteTable(
+  'finance_budgets',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    category: text('category').notNull(),
+    limitCents: integer('limit_cents').notNull(),
+    period: text('period', { enum: ['weekly', 'monthly'] })
+      .notNull()
+      .default('monthly'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_finance_budgets_user').on(table.userId)],
+);
+
+export const financeBills = sqliteTable(
+  'finance_bills',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    amountCents: integer('amount_cents').notNull(),
+    dueDate: integer('due_date', { mode: 'number' }).notNull(),
+    paid: integer('paid', { mode: 'boolean' }).notNull().default(false),
+    recurring: text('recurring', { enum: ['none', 'monthly', 'yearly'] })
+      .notNull()
+      .default('monthly'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_finance_bills_user_due').on(table.userId, table.dueDate)],
+);
+
+export const financeSavingsGoals = sqliteTable(
+  'finance_savings_goals',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    targetCents: integer('target_cents').notNull(),
+    currentCents: integer('current_cents').notNull().default(0),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_finance_savings_user').on(table.userId)],
+);

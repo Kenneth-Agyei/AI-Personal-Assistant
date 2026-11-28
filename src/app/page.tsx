@@ -35,34 +35,52 @@ interface ApprovalItem {
   expiresAt: number;
 }
 
+interface DailyBriefing {
+  generatedAt: number;
+  workload: {
+    pendingTasks: number;
+    overdueTasks: number;
+    highPriorityTasks: number;
+    upcomingEvents48h: number;
+    openReminders: number;
+    activeMissions: number;
+    dueFlashcards: number;
+    unpaidBills: number;
+  };
+  suggestions: string[];
+}
+
 export default function CommandCenterPage() {
   const [tasks, setTasks] = useState<TaskItem[]>([]);
   const [events, setEvents] = useState<EventItem[]>([]);
   const [reminders, setReminders] = useState<ReminderItem[]>([]);
   const [approvals, setApprovals] = useState<ApprovalItem[]>([]);
   const [memoryCount, setMemoryCount] = useState(0);
+  const [briefing, setBriefing] = useState<DailyBriefing | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const fetchDashboardData = useCallback(async () => {
-    const [tRes, eRes, rRes, aRes, mRes] = await Promise.all([
+    const [tRes, eRes, rRes, aRes, mRes, bRes] = await Promise.all([
       fetch('/api/productivity/tasks?status=pending', { cache: 'no-store' }),
       fetch('/api/calendar/events', { cache: 'no-store' }),
       fetch('/api/calendar/reminders?completed=false', { cache: 'no-store' }),
       fetch('/api/approvals', { cache: 'no-store' }),
       fetch('/api/memory?limit=100', { cache: 'no-store' }),
+      fetch('/api/briefing', { cache: 'no-store' }),
     ]);
 
     if (!tRes.ok || !eRes.ok || !rRes.ok || !aRes.ok || !mRes.ok) {
       throw new Error('Failed to load dashboard overview');
     }
 
-    const [tData, eData, rData, aData, mData] = await Promise.all([
+    const [tData, eData, rData, aData, mData, bData] = await Promise.all([
       tRes.json(),
       eRes.json(),
       rRes.json(),
       aRes.json(),
       mRes.json(),
+      bRes.ok ? bRes.json() : Promise.resolve({ briefing: null }),
     ]);
 
     const now = Date.now();
@@ -75,6 +93,7 @@ export default function CommandCenterPage() {
       ),
     );
     setMemoryCount((mData.memories ?? []).length);
+    setBriefing(bData.briefing ?? null);
   }, []);
 
   const loadDashboard = useCallback(async () => {
@@ -93,22 +112,24 @@ export default function CommandCenterPage() {
     let active = true;
     async function run() {
       try {
-        const [tRes, eRes, rRes, aRes, mRes] = await Promise.all([
+        const [tRes, eRes, rRes, aRes, mRes, bRes] = await Promise.all([
           fetch('/api/productivity/tasks?status=pending', { cache: 'no-store' }),
           fetch('/api/calendar/events', { cache: 'no-store' }),
           fetch('/api/calendar/reminders?completed=false', { cache: 'no-store' }),
           fetch('/api/approvals', { cache: 'no-store' }),
           fetch('/api/memory?limit=100', { cache: 'no-store' }),
+          fetch('/api/briefing', { cache: 'no-store' }),
         ]);
         if (!tRes.ok || !eRes.ok || !rRes.ok || !aRes.ok || !mRes.ok) {
           throw new Error('Failed to load dashboard overview');
         }
-        const [tData, eData, rData, aData, mData] = await Promise.all([
+        const [tData, eData, rData, aData, mData, bData] = await Promise.all([
           tRes.json(),
           eRes.json(),
           rRes.json(),
           aRes.json(),
           mRes.json(),
+          bRes.ok ? bRes.json() : Promise.resolve({ briefing: null }),
         ]);
         if (!active) return;
         const now = Date.now();
@@ -121,6 +142,7 @@ export default function CommandCenterPage() {
           ),
         );
         setMemoryCount((mData.memories ?? []).length);
+        setBriefing(bData.briefing ?? null);
       } catch (err) {
         if (active) setError(err instanceof Error ? err.message : 'Unable to load dashboard');
       } finally {
@@ -193,6 +215,36 @@ export default function CommandCenterPage() {
             <p className="mt-1 text-2xl font-bold text-slate-900">{loading ? '—' : memoryCount}</p>
           </Card>
         </div>
+
+        {/* Proactive Daily Briefing */}
+        {briefing ? (
+          <Card>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-slate-900">Proactive Daily Briefing</h2>
+              <div className="flex flex-wrap gap-2 text-xs">
+                <Badge tone={briefing.workload.overdueTasks > 0 ? 'danger' : 'neutral'}>
+                  {briefing.workload.overdueTasks} overdue
+                </Badge>
+                <Badge tone="primary">{briefing.workload.activeMissions} active missions</Badge>
+                <Badge tone="neutral">{briefing.workload.dueFlashcards} cards due</Badge>
+                <Badge tone={briefing.workload.unpaidBills > 0 ? 'warning' : 'neutral'}>
+                  {briefing.workload.unpaidBills} unpaid bills
+                </Badge>
+              </div>
+            </div>
+            {briefing.suggestions.length > 0 ? (
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-slate-700">
+                {briefing.suggestions.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-xs text-slate-500">
+                Workload looks clear across tasks, bills, birthdays, and flashcards.
+              </p>
+            )}
+          </Card>
+        ) : null}
 
         {/* Quick Actions */}
         <Card>

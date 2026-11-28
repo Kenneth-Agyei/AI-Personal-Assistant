@@ -18,9 +18,18 @@
 - `/api/research` — `GET`, `POST`, `GET/DELETE /[id]`, `POST /[id]/sources`, `POST /[id]/compile`
 - `/api/notifications` — `GET`, `POST`, `PATCH` (mark all read), `PATCH/DELETE /[id]`
 - `/api/privacy` — `GET /export` (JSON data export), `DELETE /account` (confirmed cascade deletion)
+- `/api/people` — `GET`, `POST`, `DELETE /[id]` (contacts and upcoming birthday detection)
+- `/api/messages/drafts` — `GET`, `POST` (custom or birthday drafts; non-sending), `DELETE /[id]`
+- `/api/missions` — `GET`, `POST`, `DELETE /[id]`, `POST/PATCH /[id]/milestones`
+- `/api/automations` — `GET`, `POST`, `PATCH/DELETE /[id]`, `POST /[id]/run` (dry-run simulation or Tool Gateway Tier-2 execution)
+- `/api/agents` — `GET` specialist directory & recent runs, `POST` audited read-bounded briefing
+- `/api/learning` — `GET`, `POST` (study plans & flashcards), `POST /flashcards/[id]/review` (spaced repetition)
+- `/api/developer` — `GET` list / `?inspectId=` bounded read-only entry listing, `POST` register repo, `DELETE ?id=`
+- `/api/finance` — `GET` ledger/budgets/bills/savings overview, `POST` discriminated finance actions
+- `/api/briefing` — `GET` proactive daily briefing, workload metrics, and actionable suggestions
 
-## Planned Phase 7.3+ Route Groups
-`/api/people`, `/api/projects`, `/api/learning`, `/api/developer`, `/api/automations`, `/api/missions`, `/api/finance`.
+## Future Connector Extensions
+- Optional Gmail / WhatsApp live dispatch routes (strictly gated by per-message Tier-2 confirmation).
 
 ## Requirements
 - Validate every request body with Zod (`parseJsonBody`).

@@ -2,8 +2,18 @@
 
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport, isTextUIPart, isToolUIPart } from 'ai';
-import { Plus, Send, ShieldAlert, Square, Trash2 } from 'lucide-react';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Mic,
+  MicOff,
+  Plus,
+  Send,
+  ShieldAlert,
+  Square,
+  Trash2,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell } from '@/components/shell/AppShell';
 import { Alert, Badge, Button, Card, EmptyState } from '@/components/ui/primitives';
 
@@ -53,6 +63,77 @@ export default function AssistantPage() {
   const [input, setInput] = useState('');
   const [approvalOutcomes, setApprovalOutcomes] = useState<Record<string, string>>({});
   const [bannerError, setBannerError] = useState<string | null>(null);
+  const [listening, setListening] = useState(false);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const recognitionRef = useRef<{ stop: () => void } | null>(null);
+
+  const toggleDictation = useCallback(() => {
+    if (listening && recognitionRef.current) {
+      recognitionRef.current.stop();
+      setListening(false);
+      return;
+    }
+    const win = window as unknown as {
+      SpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        onresult: (event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
+        onerror: () => void;
+        onend: () => void;
+        start: () => void;
+        stop: () => void;
+      };
+      webkitSpeechRecognition?: new () => {
+        lang: string;
+        interimResults: boolean;
+        onresult: (event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
+        onerror: () => void;
+        onend: () => void;
+        start: () => void;
+        stop: () => void;
+      };
+    };
+    const SpeechRec = win.SpeechRecognition ?? win.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setBannerError('Browser SpeechRecognition is not available in this browser.');
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = 'en-US';
+    rec.interimResults = false;
+    rec.onresult = (event) => {
+      const transcript = event.results[0]?.[0]?.transcript ?? '';
+      if (transcript) {
+        setInput((prev) => (prev ? `${prev} ${transcript}` : transcript));
+      }
+    };
+    rec.onerror = () => {
+      setListening(false);
+      setBannerError('Voice dictation could not capture audio.');
+    };
+    rec.onend = () => setListening(false);
+    recognitionRef.current = rec;
+    setBannerError(null);
+    setListening(true);
+    rec.start();
+  }, [listening]);
+
+  const toggleSpeak = useCallback(
+    (messageId: string, text: string) => {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (speakingId === messageId) {
+        setSpeakingId(null);
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.onend = () => setSpeakingId(null);
+      utterance.onerror = () => setSpeakingId(null);
+      setSpeakingId(messageId);
+      window.speechSynthesis.speak(utterance);
+    },
+    [speakingId],
+  );
 
   const transport = useMemo(
     () =>
@@ -304,9 +385,35 @@ export default function AssistantPage() {
                         : 'mr-auto max-w-[92%] border border-slate-200 bg-slate-50 text-slate-900'
                     }`}
                   >
-                    <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide opacity-70">
-                      {message.role === 'user' ? 'You' : 'Kenny AI'}
-                    </p>
+                    <div className="mb-1 flex items-center justify-between gap-2">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide opacity-70">
+                        {message.role === 'user' ? 'You' : 'Kenny AI'}
+                      </p>
+                      {message.role === 'assistant' ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const text = message.parts
+                              .filter(isTextUIPart)
+                              .map((p) => p.text)
+                              .join(' ');
+                            if (text) toggleSpeak(message.id, text);
+                          }}
+                          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-slate-600 hover:bg-slate-200"
+                          title="Read aloud"
+                        >
+                          {speakingId === message.id ? (
+                            <>
+                              <VolumeX className="h-3 w-3" /> Stop Audio
+                            </>
+                          ) : (
+                            <>
+                              <Volume2 className="h-3 w-3" /> Listen
+                            </>
+                          )}
+                        </button>
+                      ) : null}
+                    </div>
                     <div className="space-y-2">
                       {message.parts.map((part, idx) => {
                         if (isTextUIPart(part)) {
@@ -401,8 +508,27 @@ export default function AssistantPage() {
                 aria-label="Assistant message"
                 className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-600 focus:outline-none disabled:bg-slate-100"
               />
+              <Button
+                type="button"
+                variant={listening ? 'danger' : 'secondary'}
+                disabled={!consented || isBusy}
+                onClick={toggleDictation}
+                title="Push-to-talk voice dictation"
+              >
+                {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+              </Button>
               {isBusy ? (
-                <Button type="button" variant="secondary" onClick={() => stop()}>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={() => {
+                    stop();
+                    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+                      window.speechSynthesis.cancel();
+                      setSpeakingId(null);
+                    }
+                  }}
+                >
                   <Square className="h-4 w-4" /> Stop
                 </Button>
               ) : (

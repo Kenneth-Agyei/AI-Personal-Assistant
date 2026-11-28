@@ -3,10 +3,14 @@
 import {
   Bell,
   BookOpen,
+  Bot,
   Brain,
   Calendar,
   CheckSquare,
+  Code2,
+  DollarSign,
   FolderOpen,
+  GraduationCap,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -15,6 +19,9 @@ import {
   PanelLeftOpen,
   Settings,
   ShieldCheck,
+  Target,
+  Users,
+  Workflow,
   X,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -37,6 +44,13 @@ const PRIMARY_NAV = [
 ];
 
 const SECONDARY_NAV = [
+  { href: '/missions', label: 'Missions', icon: Target },
+  { href: '/automations', label: 'Automations', icon: Workflow },
+  { href: '/agents', label: 'Agents', icon: Bot },
+  { href: '/people', label: 'People & Drafts', icon: Users },
+  { href: '/learning', label: 'Learning', icon: GraduationCap },
+  { href: '/developer', label: 'Developer', icon: Code2 },
+  { href: '/finance', label: 'Finance', icon: DollarSign },
   { href: '/files', label: 'Files', icon: FolderOpen },
   { href: '/research', label: 'Research', icon: BookOpen },
   { href: '/notifications', label: 'Notifications', icon: Bell },

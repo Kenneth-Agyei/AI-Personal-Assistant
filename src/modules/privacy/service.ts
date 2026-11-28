@@ -1,21 +1,35 @@
 import { desc, eq, inArray } from 'drizzle-orm';
 import type { AssistantDatabase } from '@/db';
 import {
+  agentRuns,
   approvals,
   auditEvents,
+  automationRuns,
+  automations,
   calendarEvents,
   conversations,
   files,
+  financeBills,
+  financeBudgets,
+  financeSavingsGoals,
+  financeTransactions,
+  flashcards,
   goals,
   habits,
   memories,
+  messageDrafts,
   messages,
+  missionMilestones,
+  missions,
   modelConfigs,
   notifications,
+  people,
   providerConsents,
   reminders,
+  repositories,
   researchSessions,
   researchSources,
+  studyPlans,
   tasks,
   users,
 } from '@/db/schema';
@@ -79,6 +93,32 @@ export function exportUserData(db: AssistantDatabase, userId: string) {
       .where(eq(researchSources.userId, userId))
       .all(),
     notifications: db.select().from(notifications).where(eq(notifications.userId, userId)).all(),
+    people: db.select().from(people).where(eq(people.userId, userId)).all(),
+    messageDrafts: db.select().from(messageDrafts).where(eq(messageDrafts.userId, userId)).all(),
+    missions: db.select().from(missions).where(eq(missions.userId, userId)).all(),
+    missionMilestones: db
+      .select()
+      .from(missionMilestones)
+      .where(eq(missionMilestones.userId, userId))
+      .all(),
+    automations: db.select().from(automations).where(eq(automations.userId, userId)).all(),
+    automationRuns: db.select().from(automationRuns).where(eq(automationRuns.userId, userId)).all(),
+    agentRuns: db.select().from(agentRuns).where(eq(agentRuns.userId, userId)).all(),
+    studyPlans: db.select().from(studyPlans).where(eq(studyPlans.userId, userId)).all(),
+    flashcards: db.select().from(flashcards).where(eq(flashcards.userId, userId)).all(),
+    repositories: db.select().from(repositories).where(eq(repositories.userId, userId)).all(),
+    financeTransactions: db
+      .select()
+      .from(financeTransactions)
+      .where(eq(financeTransactions.userId, userId))
+      .all(),
+    financeBudgets: db.select().from(financeBudgets).where(eq(financeBudgets.userId, userId)).all(),
+    financeBills: db.select().from(financeBills).where(eq(financeBills.userId, userId)).all(),
+    financeSavingsGoals: db
+      .select()
+      .from(financeSavingsGoals)
+      .where(eq(financeSavingsGoals.userId, userId))
+      .all(),
     approvals: db.select().from(approvals).where(eq(approvals.userId, userId)).all(),
     auditEvents: db.select().from(auditEvents).where(eq(auditEvents.userId, userId)).all(),
   };
