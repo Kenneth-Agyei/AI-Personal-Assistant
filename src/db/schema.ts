@@ -1,4 +1,4 @@
-import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { index, integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 export const users = sqliteTable('users', {
   id: text('id').primaryKey(),
@@ -88,4 +88,198 @@ export const providerConsents = sqliteTable(
     revokedAt: integer('revoked_at', { mode: 'number' }),
   },
   (table) => [index('idx_provider_consents_user_provider').on(table.userId, table.provider)],
+);
+
+export const conversations = sqliteTable(
+  'conversations',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull().default('New Chat'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_conversations_user_updated').on(table.userId, table.updatedAt)],
+);
+
+export const messages = sqliteTable(
+  'messages',
+  {
+    id: text('id').primaryKey(),
+    conversationId: text('conversation_id')
+      .notNull()
+      .references(() => conversations.id, { onDelete: 'cascade' }),
+    role: text('role', { enum: ['system', 'user', 'assistant', 'tool'] }).notNull(),
+    content: text('content').notNull(),
+    toolCallsJson: text('tool_calls_json'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_messages_conversation_created').on(table.conversationId, table.createdAt)],
+);
+
+export const modelConfigs = sqliteTable('model_configs', {
+  id: text('id').primaryKey(),
+  userId: text('user_id')
+    .notNull()
+    .unique()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  provider: text('provider').notNull().default('openai'),
+  model: text('model').notNull().default('gpt-4o-mini'),
+  temperature: real('temperature').notNull().default(0.7),
+  maxTokens: integer('max_tokens').notNull().default(2048),
+  updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+});
+
+export const memories = sqliteTable(
+  'memories',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    category: text('category', {
+      enum: ['fact', 'preference', 'person', 'project', 'goal', 'event', 'habit', 'decision', 'context'],
+    })
+      .notNull()
+      .default('fact'),
+    content: text('content').notNull(),
+    source: text('source').notNull().default('user_input'),
+    confidence: real('confidence').notNull().default(1.0),
+    relevance: real('relevance').notNull().default(0.5),
+    lifecycleState: text('lifecycle_state', { enum: ['active', 'archived', 'conflicted'] })
+      .notNull()
+      .default('active'),
+    privacyLevel: text('privacy_level', { enum: ['private', 'standard', 'sensitive'] })
+      .notNull()
+      .default('standard'),
+    metadataJson: text('metadata_json').notNull().default('{}'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [
+    index('idx_memories_user_state').on(table.userId, table.lifecycleState),
+    index('idx_memories_user_category').on(table.userId, table.category),
+  ],
+);
+
+export const tasks = sqliteTable(
+  'tasks',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    description: text('description'),
+    priority: text('priority', { enum: ['low', 'medium', 'high', 'urgent'] })
+      .notNull()
+      .default('medium'),
+    status: text('status', { enum: ['pending', 'in_progress', 'completed', 'cancelled'] })
+      .notNull()
+      .default('pending'),
+    deadline: integer('deadline', { mode: 'number' }),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_tasks_user_status').on(table.userId, table.status)],
+);
+
+export const goals = sqliteTable(
+  'goals',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    description: text('description'),
+    targetDate: integer('target_date', { mode: 'number' }),
+    status: text('status', { enum: ['active', 'completed', 'archived'] })
+      .notNull()
+      .default('active'),
+    progress: real('progress').notNull().default(0),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_goals_user_status').on(table.userId, table.status)],
+);
+
+export const habits = sqliteTable(
+  'habits',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    frequency: text('frequency', { enum: ['daily', 'weekly', 'monthly'] })
+      .notNull()
+      .default('daily'),
+    streak: integer('streak').notNull().default(0),
+    lastCompletedAt: integer('last_completed_at', { mode: 'number' }),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_habits_user').on(table.userId)],
+);
+
+export const calendarConnections = sqliteTable(
+  'calendar_connections',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    provider: text('provider').notNull().default('google'),
+    accountEmail: text('account_email'),
+    accessTokenEncrypted: text('access_token_encrypted'),
+    refreshTokenEncrypted: text('refresh_token_encrypted'),
+    status: text('status').notNull().default('connected'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_calendar_connections_user').on(table.userId)],
+);
+
+export const calendarEvents = sqliteTable(
+  'calendar_events',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    connectionId: text('connection_id').references(() => calendarConnections.id, {
+      onDelete: 'set null',
+    }),
+    title: text('title').notNull(),
+    description: text('description'),
+    startTime: integer('start_time', { mode: 'number' }).notNull(),
+    endTime: integer('end_time', { mode: 'number' }).notNull(),
+    timezone: text('timezone').notNull().default('UTC'),
+    location: text('location'),
+    status: text('status', { enum: ['confirmed', 'tentative', 'cancelled'] })
+      .notNull()
+      .default('confirmed'),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_calendar_events_user_start').on(table.userId, table.startTime)],
+);
+
+export const reminders = sqliteTable(
+  'reminders',
+  {
+    id: text('id').primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    reminderTime: integer('reminder_time', { mode: 'number' }).notNull(),
+    completed: integer('completed', { mode: 'boolean' }).notNull().default(false),
+    createdAt: integer('created_at', { mode: 'number' }).notNull(),
+    updatedAt: integer('updated_at', { mode: 'number' }).notNull(),
+  },
+  (table) => [index('idx_reminders_user_time').on(table.userId, table.reminderTime)],
 );

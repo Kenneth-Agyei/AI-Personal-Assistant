@@ -17,7 +17,6 @@ import {
   hasActiveProviderConsent,
   revokeProviderConsent,
 } from '@/core/security/consent';
-import { hashPassword } from '@/core/security/password';
 import {
   authenticateSessionToken,
   createSession,
@@ -36,7 +35,7 @@ function setupMigratedDb(): DatabaseHandle {
   return handle;
 }
 
-async function seedUser(handle: DatabaseHandle, email = 'kenny@example.com'): Promise<string> {
+function seedUser(handle: DatabaseHandle, email = 'kenny@example.com'): string {
   const id = randomUUID();
   const now = Date.now();
   handle.db
@@ -44,7 +43,7 @@ async function seedUser(handle: DatabaseHandle, email = 'kenny@example.com'): Pr
     .values({
       id,
       email,
-      passwordHash: await hashPassword('super-secret-password'),
+      passwordHash: 'scrypt$test$test',
       name: 'Kenny',
       createdAt: now,
       updatedAt: now,

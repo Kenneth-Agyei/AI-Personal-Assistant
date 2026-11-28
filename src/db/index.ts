@@ -37,7 +37,7 @@ export function openDatabase(
 
   const db = drizzle(sqlite, { schema });
   if (options.migrate) {
-    runMigrations(db);
+    runMigrations(db, sqlite);
   }
   return { sqlite, db };
 }
