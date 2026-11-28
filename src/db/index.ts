@@ -2,6 +2,7 @@ import Database from 'better-sqlite3';
 import { drizzle, type BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
 import { mkdirSync } from 'fs';
 import { dirname, resolve } from 'path';
+import { runMigrations } from './migrate';
 import * as schema from './schema';
 
 export type AssistantDatabase = BetterSQLite3Database<typeof schema>;
@@ -16,7 +17,10 @@ const DEFAULT_DB_PATH = './data/assistant.db';
 /**
  * Opens a SQLite database connection with WAL mode and foreign keys enforced.
  */
-export function openDatabase(dbPath: string = process.env.DATABASE_PATH ?? DEFAULT_DB_PATH): DatabaseHandle {
+export function openDatabase(
+  dbPath: string = process.env.DATABASE_PATH ?? DEFAULT_DB_PATH,
+  options: { migrate?: boolean } = {},
+): DatabaseHandle {
   const resolvedPath =
     dbPath === ':memory:' ? ':memory:' : resolve(/*turbopackIgnore: true*/ process.cwd(), dbPath);
   if (resolvedPath !== ':memory:') {
@@ -32,17 +36,20 @@ export function openDatabase(dbPath: string = process.env.DATABASE_PATH ?? DEFAU
   sqlite.pragma('busy_timeout = 5000');
 
   const db = drizzle(sqlite, { schema });
+  if (options.migrate) {
+    runMigrations(db);
+  }
   return { sqlite, db };
 }
 
 let singleton: DatabaseHandle | null = null;
 
 /**
- * Returns the process-wide SQLite + Drizzle database handle.
+ * Returns the process-wide migrated SQLite + Drizzle database handle.
  */
 export function getDatabase(): DatabaseHandle {
   if (!singleton) {
-    singleton = openDatabase();
+    singleton = openDatabase(undefined, { migrate: true });
   }
   return singleton;
 }
