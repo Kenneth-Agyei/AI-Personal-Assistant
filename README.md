@@ -1,39 +1,41 @@
-# AI Personal Assistant
+# AI Personal Assistant (Kenny AI)
+
+A local-first, secure, modular Personal AI Operating System built with TypeScript, Next.js, SQLite (WAL mode), Drizzle ORM, and the Vercel AI SDK.
 
 ## Development Workflow
 
-1. Read `docs/25_MASTER_CONTEXT.md` and relevant sprint documents.
-2. Inspect existing implementation before editing.
-3. Make small, composable changes.
-4. Run `npm run typecheck`, `npm run lint`, `npm run test` before committing.
-5. Update documentation after meaningful changes.
+1. Read `docs/00-context/MASTER_CONTEXT.md` and `docs/00-context/DEVELOPMENT_RULES.md`.
+2. Inspect existing source code before making changes.
+3. Work incrementally: `INSPECT -> UNDERSTAND -> PLAN -> APPROVE -> IMPLEMENT -> REVIEW -> TEST -> VERIFY -> UPDATE CONTEXT`.
+4. Run `npm run typecheck`, `npm run lint`, `npm run test`, and `npm run build` before committing.
+5. Update `docs/00-context/MASTER_CONTEXT.md` after meaningful state or architectural changes.
 
 ## Documentation
 
-| Document | Description |
-|----------|-------------|
-| `docs/01_PRD.md` | Product Requirements Document |
-| `docs/02_Product_Features.md` | Feature Catalogue |
-| `docs/03_System_Architecture.md` | System Architecture |
-| `docs/04_Technical_Architecture.md` | Technical Architecture |
-| `docs/05_Database_Design.md` | Database Design |
-| `docs/00_DEVELOPMENT_RULES.md` | Development Rules |
-| `docs/25_MASTER_CONTEXT.md` | Master Context |
+| Category | Path | Description |
+|----------|------|-------------|
+| Context | `docs/00-context/` | `MASTER_CONTEXT.md`, `DEVELOPMENT_RULES.md`, `ROADMAP.md` |
+| Product | `docs/01-product/` | `PRD.md`, `PRODUCT_FEATURES.md` |
+| Architecture | `docs/02-architecture/` | System, technical, database, AI, security, permissions, API, testing, DevOps |
+| Modules | `docs/03-modules/` | Memory, agents, tools, automation, notifications, voice, files, research, learning, developer, missions, mobile |
+| Design | `docs/04-design/` | UI/UX architecture, IA, design system, wireframes, Canva/Figma reference |
+| Archive | `docs/archive/` | Historical Aider sprint prompt artifacts |
 
 ## Scripts
 
 | Command | Description |
 |---------|-------------|
-| `npm run build` | Build all packages |
+| `npm run dev` | Start Next.js development server |
+| `npm run build` | Build production Next.js bundle |
+| `npm run start` | Start production server |
 | `npm run typecheck` | Run TypeScript type checking |
 | `npm run lint` | Run ESLint |
-| `npm run lint:fix` | Run ESLint with auto-fix |
-| `npm run format` | Format with Prettier |
-| `npm run format:check` | Check formatting |
-| `npm run test` | Run tests |
-| `npm run test:coverage` | Run tests with coverage |
-| `npm run validate:env` | Validate environment configuration |
-| `npm run clean` | Remove all node_modules and build output |
+| `npm run format:check` | Check formatting with Prettier |
+| `npm run test` | Run Vitest unit & integration suite |
+| `npm run db:generate` | Generate Drizzle migrations |
+| `npm run db:migrate` | Apply Drizzle migrations to `data/assistant.db` |
+| `npm run db:backup` | Create and verify a local SQLite backup |
+| `npm run validate:env` | Validate `.env` / `.env.local` configuration |
 
 ## License
 

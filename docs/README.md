@@ -1,13 +1,18 @@
-# AI Personal Assistant — Documentation Package
+# AI Personal Assistant — Documentation Index
 
-This package contains the product specification, architecture, security model, implementation rules, master context and sprint prompts.
+This directory contains the product specification, architecture, security model, UI/UX design specifications, development rules, and master context.
 
-## Recommended order
-1. Read `00_DEVELOPMENT_RULES.md`.
-2. Read `01_PRD.md` through `25_MASTER_CONTEXT.md`.
-3. Give `CHAT_00_PROJECT_BOOTSTRAP_PROMPT.md` to the coding AI.
-4. Then give `CHAT_01_SPRINT_01_FOUNDATION.md`, continuing sequentially through `CHAT_27_SPRINT_27_FINAL_HARDENING.md`.
-5. After every sprint, require inspection, tests, verification and context updates before proceeding.
+## Recommended Reading Order
+
+1. `docs/00-context/DEVELOPMENT_RULES.md` — non-negotiable engineering and safety rules.
+2. `docs/00-context/MASTER_CONTEXT.md` — current verified implementation state and stack decisions.
+3. `docs/00-context/ROADMAP.md` — dependency-driven phased implementation roadmap.
+4. `docs/01-product/` — product vision, goals, and feature catalog.
+5. `docs/02-architecture/` — approved local-first technical architecture, SQLite/Drizzle schema rules, AI gateway, security, and permissions.
+6. `docs/03-modules/` — domain specifications for memory, tools, agents, missions, automations, and vertical features.
+7. `docs/04-design/` — UI/UX architecture, IA, design system, wireframe spec, and Canva (`DAHVWYZzX-Q`) reference.
 
 ## Important
-Do not give all sprint prompts to the coding AI at once. Feed them sequentially so the agent can inspect the real repository state after each completed sprint.
+
+- Source code and tests are the authoritative evidence of what is implemented.
+- Never treat historical sprint prompts (`docs/archive/`) or unverified plans as implemented state.

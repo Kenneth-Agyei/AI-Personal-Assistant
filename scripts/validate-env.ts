@@ -1,9 +1,7 @@
 import { existsSync, readFileSync } from "fs";
 import { resolve } from "path";
 
-const requiredVars: string[] = [];
-// No vars are strictly required at scaffold time — all have sensible defaults.
-// This script validates that .env files exist and are parseable.
+// Validate that .env / .env.local files exist and are parseable.
 
 function main(): void {
   const envPath = resolve(process.cwd(), ".env");

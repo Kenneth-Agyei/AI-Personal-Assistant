@@ -6,6 +6,13 @@ dist/
 build/
 .next/
 .out/
+next-env.d.ts
+
+# Local SQLite database & backups
+data/
+*.db
+*.db-shm
+*.db-wal
 
 # Environment files (never commit real env files)
 .env
@@ -32,6 +39,5 @@ coverage/
 # TypeScript cache
 *.tsbuildinfo
 
-# OS-specific
-.DS_Store
+# Legacy Aider files
 .aider*
