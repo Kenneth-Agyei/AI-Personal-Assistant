@@ -115,7 +115,11 @@ describe('AI Gateway consent & Tool Gateway security firewall', () => {
 
     // Tier-2 write without approval creates pending approval without mutating tasks
     const taskArgs = { title: 'Confirmable task', priority: 'high' as const };
-    const gateRes = await executeToolThroughGateway(ctx, TOOL_REGISTRY.get('task_create')!, taskArgs);
+    const gateRes = await executeToolThroughGateway(
+      ctx,
+      TOOL_REGISTRY.get('task_create')!,
+      taskArgs,
+    );
     expect(gateRes.ok).toBe(false);
     if (gateRes.ok || gateRes.status !== 'approval_required') {
       throw new Error('Expected approval_required');
@@ -149,7 +153,9 @@ describe('AI Gateway consent & Tool Gateway security firewall', () => {
 
     // Audit log captured all events
     const audit = listUserAuditEvents(handle.db, userId);
-    expect(audit.some((e) => e.action === 'tool.task_create' && e.status === 'executed')).toBe(true);
+    expect(audit.some((e) => e.action === 'tool.task_create' && e.status === 'executed')).toBe(
+      true,
+    );
     expect(audit.some((e) => e.action === 'tool.external_web_fetch' && e.status === 'denied')).toBe(
       true,
     );

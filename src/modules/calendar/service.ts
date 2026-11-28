@@ -135,7 +135,10 @@ export class CalendarService {
       .all();
   }
 
-  createReminder(userId: string, input: { title: string; reminderTime: number; completed?: boolean }) {
+  createReminder(
+    userId: string,
+    input: { title: string; reminderTime: number; completed?: boolean },
+  ) {
     const now = Date.now();
     const record = {
       id: randomUUID(),

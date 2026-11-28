@@ -1,6 +1,4 @@
-export type Result<T, E = Error> =
-  | { ok: true; value: T }
-  | { ok: false; error: E };
+export type Result<T, E = Error> = { ok: true; value: T } | { ok: false; error: E };
 
 export function ok<T>(value: T): Result<T> {
   return { ok: true, value };
@@ -16,11 +14,7 @@ export interface AppError {
   statusCode: number;
 }
 
-export function createAppError(
-  message: string,
-  code: string,
-  statusCode = 500,
-): AppError {
+export function createAppError(message: string, code: string, statusCode = 500): AppError {
   return { message, code, statusCode };
 }
 

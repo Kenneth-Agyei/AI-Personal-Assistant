@@ -1,7 +1,11 @@
 import type Database from 'better-sqlite3';
 import type { z } from 'zod';
 import type { AssistantDatabase } from '@/db';
-import { consumeApproval, createApprovalRequest, type ApprovalRecord } from '@/core/security/approvals';
+import {
+  consumeApproval,
+  createApprovalRequest,
+  type ApprovalRecord,
+} from '@/core/security/approvals';
 import { recordAuditEvent } from '@/core/security/audit';
 
 export type ToolPolicyTier = 'read' | 'confirm' | 'blocked';

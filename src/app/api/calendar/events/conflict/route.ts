@@ -15,7 +15,11 @@ export async function GET(req: Request): Promise<NextResponse> {
   const excludeId = url.searchParams.get('excludeId') ?? undefined;
 
   if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
-    return jsonError('Valid numeric start and end timestamps (end > start) required', 'VALIDATION_ERROR', 400);
+    return jsonError(
+      'Valid numeric start and end timestamps (end > start) required',
+      'VALIDATION_ERROR',
+      400,
+    );
   }
 
   const conflicts = new CalendarService(db).checkConflicts(auth.user.id, start, end, excludeId);

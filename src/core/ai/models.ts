@@ -14,8 +14,16 @@ export interface ModelCatalogEntry {
 export const AVAILABLE_MODELS: ModelCatalogEntry[] = [
   { provider: 'openai', model: 'gpt-4o-mini', label: 'OpenAI — GPT-4o Mini' },
   { provider: 'openai', model: 'gpt-4.1-mini', label: 'OpenAI — GPT-4.1 Mini' },
-  { provider: 'anthropic', model: 'claude-3-5-sonnet-latest', label: 'Anthropic — Claude 3.5 Sonnet' },
-  { provider: 'anthropic', model: 'claude-3-5-haiku-latest', label: 'Anthropic — Claude 3.5 Haiku' },
+  {
+    provider: 'anthropic',
+    model: 'claude-3-5-sonnet-latest',
+    label: 'Anthropic — Claude 3.5 Sonnet',
+  },
+  {
+    provider: 'anthropic',
+    model: 'claude-3-5-haiku-latest',
+    label: 'Anthropic — Claude 3.5 Haiku',
+  },
   { provider: 'google', model: 'gemini-2.5-flash', label: 'Google — Gemini 2.5 Flash' },
   { provider: 'google', model: 'gemini-2.5-pro', label: 'Google — Gemini 2.5 Pro' },
 ];
@@ -40,11 +48,7 @@ export function getDefaultModelConfig(): UserModelConfig {
 }
 
 export function getUserModelConfig(db: AssistantDatabase, userId: string): UserModelConfig {
-  const row = db
-    .select()
-    .from(modelConfigs)
-    .where(eq(modelConfigs.userId, userId))
-    .get();
+  const row = db.select().from(modelConfigs).where(eq(modelConfigs.userId, userId)).get();
   if (!row) return getDefaultModelConfig();
 
   const provider: SupportedProvider =

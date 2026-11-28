@@ -8,7 +8,9 @@ const FORMAT_PREFIX = 'v1';
 /**
  * Parses a 32-byte encryption key from hex (64 chars) or base64.
  */
-export function resolveEncryptionKey(rawKey: string | undefined = process.env.DATA_ENCRYPTION_KEY): Buffer {
+export function resolveEncryptionKey(
+  rawKey: string | undefined = process.env.DATA_ENCRYPTION_KEY,
+): Buffer {
   if (!rawKey) {
     throw new Error('DATA_ENCRYPTION_KEY is not configured');
   }

@@ -3,7 +3,8 @@ import { desc, eq } from 'drizzle-orm';
 import type { AssistantDatabase } from '@/db';
 import { auditEvents } from '@/db/schema';
 
-const SENSITIVE_KEY_PATTERN = /password|secret|token|apikey|api_key|authorization|cookie|credential/i;
+const SENSITIVE_KEY_PATTERN =
+  /password|secret|token|apikey|api_key|authorization|cookie|credential/i;
 
 /**
  * Recursively redacts sensitive fields before writing audit metadata.

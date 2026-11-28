@@ -216,9 +216,7 @@ const CONTRACTS: AnyToolContract[] = [
   externalWebFetchTool,
 ];
 
-export const TOOL_REGISTRY = new Map<string, AnyToolContract>(
-  CONTRACTS.map((c) => [c.name, c]),
-);
+export const TOOL_REGISTRY = new Map<string, AnyToolContract>(CONTRACTS.map((c) => [c.name, c]));
 
 /**
  * Builds an AI SDK ToolSet routed strictly through the centralized Tool Gateway.
@@ -233,7 +231,12 @@ export function buildAiSdkTools(ctx: ToolExecutionContext): ToolSet {
       execute: async (input) => {
         const res = await executeToolThroughGateway(ctx, contract, input);
         if (res.ok) {
-          return { status: res.status, verified: res.verified, data: res.data, auditId: res.auditId };
+          return {
+            status: res.status,
+            verified: res.verified,
+            data: res.data,
+            auditId: res.auditId,
+          };
         }
         if (res.status === 'approval_required') {
           return {

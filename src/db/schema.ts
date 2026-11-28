@@ -140,7 +140,17 @@ export const memories = sqliteTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     category: text('category', {
-      enum: ['fact', 'preference', 'person', 'project', 'goal', 'event', 'habit', 'decision', 'context'],
+      enum: [
+        'fact',
+        'preference',
+        'person',
+        'project',
+        'goal',
+        'event',
+        'habit',
+        'decision',
+        'context',
+      ],
     })
       .notNull()
       .default('fact'),

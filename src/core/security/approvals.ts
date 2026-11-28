@@ -97,7 +97,11 @@ export function listSessionApprovals(
 
 export type DecideApprovalResult =
   | { ok: true; approval: ApprovalRecord }
-  | { ok: false; code: 'NOT_FOUND' | 'SESSION_MISMATCH' | 'EXPIRED' | 'ALREADY_FINAL'; message: string };
+  | {
+      ok: false;
+      code: 'NOT_FOUND' | 'SESSION_MISMATCH' | 'EXPIRED' | 'ALREADY_FINAL';
+      message: string;
+    };
 
 /**
  * Atomically transitions a pending approval to approved or rejected within the owning session.
@@ -198,7 +202,13 @@ export type ConsumeApprovalResult =
   | { ok: true; approval: ApprovalRecord }
   | {
       ok: false;
-      code: 'NOT_FOUND' | 'SESSION_MISMATCH' | 'NOT_APPROVED' | 'EXPIRED' | 'ARG_MISMATCH' | 'ALREADY_CONSUMED';
+      code:
+        | 'NOT_FOUND'
+        | 'SESSION_MISMATCH'
+        | 'NOT_APPROVED'
+        | 'EXPIRED'
+        | 'ARG_MISMATCH'
+        | 'ALREADY_CONSUMED';
       message: string;
     };
 
@@ -251,7 +261,11 @@ export function consumeApproval(
       status: 'denied',
       metadata: { reason: 'arg_or_tool_mismatch', toolName: input.toolName },
     });
-    return { ok: false, code: 'ARG_MISMATCH', message: 'Tool name or arguments do not match approval' };
+    return {
+      ok: false,
+      code: 'ARG_MISMATCH',
+      message: 'Tool name or arguments do not match approval',
+    };
   }
 
   const updateRes = db
@@ -272,7 +286,11 @@ export function consumeApproval(
     .run();
 
   if (updateRes.changes !== 1) {
-    return { ok: false, code: 'ALREADY_CONSUMED', message: 'Approval could not be consumed atomically' };
+    return {
+      ok: false,
+      code: 'ALREADY_CONSUMED',
+      message: 'Approval could not be consumed atomically',
+    };
   }
 
   const updated = db.select().from(approvals).where(eq(approvals.id, existing.id)).get()!;

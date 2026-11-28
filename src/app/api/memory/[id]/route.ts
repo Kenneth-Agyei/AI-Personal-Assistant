@@ -8,7 +8,17 @@ import { MemoryService } from '@/modules/memory/service';
 
 const updateMemorySchema = z.object({
   category: z
-    .enum(['fact', 'preference', 'person', 'project', 'goal', 'event', 'habit', 'decision', 'context'])
+    .enum([
+      'fact',
+      'preference',
+      'person',
+      'project',
+      'goal',
+      'event',
+      'habit',
+      'decision',
+      'context',
+    ])
     .optional(),
   content: z.string().trim().min(1).max(2000).optional(),
   source: z.string().trim().min(1).max(200).optional(),

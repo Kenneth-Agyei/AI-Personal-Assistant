@@ -65,7 +65,11 @@ export function hasActiveProviderConsent(
 /**
  * Revokes all active prompt-egress consents for a provider.
  */
-export function revokeProviderConsent(db: AssistantDatabase, userId: string, provider: string): number {
+export function revokeProviderConsent(
+  db: AssistantDatabase,
+  userId: string,
+  provider: string,
+): number {
   const res = db
     .update(providerConsents)
     .set({ revokedAt: Date.now() })

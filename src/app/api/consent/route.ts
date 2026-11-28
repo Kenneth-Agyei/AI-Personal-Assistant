@@ -45,7 +45,12 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   if (parsed.data.action === 'revoke') {
     const revoked = revokeProviderConsent(db, auth.user.id, parsed.data.provider);
-    return NextResponse.json({ ok: true, provider: parsed.data.provider, consented: false, revoked });
+    return NextResponse.json({
+      ok: true,
+      provider: parsed.data.provider,
+      consented: false,
+      revoked,
+    });
   }
 
   const record = grantProviderConsent(db, auth.user.id, parsed.data.provider);

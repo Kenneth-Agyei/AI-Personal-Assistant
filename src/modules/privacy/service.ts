@@ -48,7 +48,8 @@ export function exportUserData(db: AssistantDatabase, userId: string) {
   return {
     exportedAt: new Date().toISOString(),
     user,
-    modelConfig: db.select().from(modelConfigs).where(eq(modelConfigs.userId, userId)).get() ?? null,
+    modelConfig:
+      db.select().from(modelConfigs).where(eq(modelConfigs.userId, userId)).get() ?? null,
     providerConsents: db
       .select()
       .from(providerConsents)
@@ -60,11 +61,7 @@ export function exportUserData(db: AssistantDatabase, userId: string) {
     tasks: db.select().from(tasks).where(eq(tasks.userId, userId)).all(),
     goals: db.select().from(goals).where(eq(goals.userId, userId)).all(),
     habits: db.select().from(habits).where(eq(habits.userId, userId)).all(),
-    calendarEvents: db
-      .select()
-      .from(calendarEvents)
-      .where(eq(calendarEvents.userId, userId))
-      .all(),
+    calendarEvents: db.select().from(calendarEvents).where(eq(calendarEvents.userId, userId)).all(),
     reminders: db.select().from(reminders).where(eq(reminders.userId, userId)).all(),
     approvals: db.select().from(approvals).where(eq(approvals.userId, userId)).all(),
     auditEvents: db.select().from(auditEvents).where(eq(auditEvents.userId, userId)).all(),

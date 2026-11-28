@@ -50,7 +50,11 @@ export function getConversationWithMessages(
   return { ...conv, messages: history };
 }
 
-export function deleteConversation(db: AssistantDatabase, conversationId: string, userId: string): boolean {
+export function deleteConversation(
+  db: AssistantDatabase,
+  conversationId: string,
+  userId: string,
+): boolean {
   const res = db
     .delete(conversations)
     .where(and(eq(conversations.id, conversationId), eq(conversations.userId, userId)))

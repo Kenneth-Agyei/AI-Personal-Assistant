@@ -46,7 +46,11 @@ export async function PATCH(
     if (!event) return jsonError('Event not found', 'NOT_FOUND', 404);
     return NextResponse.json({ event });
   } catch (err) {
-    return jsonError(err instanceof Error ? err.message : 'Invalid event window', 'VALIDATION_ERROR', 400);
+    return jsonError(
+      err instanceof Error ? err.message : 'Invalid event window',
+      'VALIDATION_ERROR',
+      400,
+    );
   }
 }
 

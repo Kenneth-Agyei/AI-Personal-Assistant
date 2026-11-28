@@ -74,7 +74,13 @@ export function authenticateSessionToken(
     })
     .from(sessions)
     .innerJoin(users, eq(sessions.userId, users.id))
-    .where(and(eq(sessions.tokenHash, tokenHash), isNull(sessions.revokedAt), gt(sessions.expiresAt, now)))
+    .where(
+      and(
+        eq(sessions.tokenHash, tokenHash),
+        isNull(sessions.revokedAt),
+        gt(sessions.expiresAt, now),
+      ),
+    )
     .get();
 
   if (!row) return null;
@@ -95,7 +101,10 @@ export function authenticateSessionToken(
 /**
  * Extracts and verifies auth context from Authorization Bearer header or HttpOnly session cookie.
  */
-export async function getAuthContext(db: AssistantDatabase, req?: Request): Promise<AuthContext | null> {
+export async function getAuthContext(
+  db: AssistantDatabase,
+  req?: Request,
+): Promise<AuthContext | null> {
   if (req) {
     const authHeader = req.headers.get('authorization');
     if (authHeader && authHeader.startsWith('Bearer ')) {
@@ -150,11 +159,17 @@ export function revokeSession(db: AssistantDatabase, sessionId: string, userId: 
 /**
  * Revokes all sessions for a user except keepSessionId (used after password change).
  */
-export function revokeOtherSessions(db: AssistantDatabase, userId: string, keepSessionId: string): number {
+export function revokeOtherSessions(
+  db: AssistantDatabase,
+  userId: string,
+  keepSessionId: string,
+): number {
   const result = db
     .update(sessions)
     .set({ revokedAt: Date.now() })
-    .where(and(eq(sessions.userId, userId), ne(sessions.id, keepSessionId), isNull(sessions.revokedAt)))
+    .where(
+      and(eq(sessions.userId, userId), ne(sessions.id, keepSessionId), isNull(sessions.revokedAt)),
+    )
     .run();
   return result.changes;
 }

@@ -1,228 +1,45 @@
 # Design System
 
-## Typography Hierarchy
-DESIGN DECISION REQUIRED:
-- Font family stack
-- Heading sizes
-- Body sizes
-- Mono/font for code
-- Line heights
-- Font weights
+## Design Tokens (MVP Baseline — Finalized 28 Nov 2026)
 
-## Spacing Scale
-DESIGN DECISION REQUIRED:
-- Base unit
-- Scale ratios
-- Component padding/margin values
-- Container max widths
+### Typography Hierarchy
+- **Font family stack:** `system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
+- **Mono font stack:** `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`
+- **Scale:**
+  - `text-2xl` (24px / 1.5rem, weight 700, leading 1.25) — Page title
+  - `text-lg` (18px / 1.125rem, weight 600, leading 1.35) — Section heading
+  - `text-base` (16px / 1rem, weight 400, leading 1.5) — Primary body
+  - `text-sm` (14px / 0.875rem, weight 400–500, leading 1.45) — Secondary body, inputs, list items
+  - `text-xs` (12px / 0.75rem, weight 500, leading 1.35) — Badges, timestamps, metadata
 
-## Layout/Grid Principles
-- Responsive grid system
-- Column counts per breakpoint
-- Gutters and margins
-- Safe areas for mobile
+### Spacing Scale
+- **Base unit:** `4px` (`0.25rem`)
+- **Scale:** `4px (1)`, `8px (2)`, `12px (3)`, `16px (4)`, `24px (6)`, `32px (8)`, `48px (12)`
+- **Container max width:** `1280px` (`max-w-7xl`) inside desktop shell; `375px` baseline minimum width on mobile.
 
-## Buttons
-- Primary, secondary, tertiary, destructive
-- Sizes
-- Loading states
-- Icon support
-- Full-width mobile behavior
+### Color Tokens (WCAG AA Contrast)
+- **Surfaces:** Canvas `#f8fafc` (`slate-50`), Card `#ffffff`, Muted `#f1f5f9` (`slate-100`), Border `#e2e8f0` (`slate-200`)
+- **Text:** Primary `#0f172a` (`slate-900`), Secondary `#475569` (`slate-600`), Muted `#64748b` (`slate-500`)
+- **Primary Action:** Indigo `#4f46e5` (`indigo-600`), Hover `#4338ca` (`indigo-700`), Soft `#eef2ff` (`indigo-50`)
+- **Semantic:**
+  - Success: `#15803d` (`green-700`) / `#f0fdf4` (`green-50`)
+  - Warning / Approval: `#b45309` (`amber-700`) / `#fffbeb` (`amber-50`)
+  - Danger / Destructive: `#b91c1c` (`red-700`) / `#fef2f2` (`red-50`)
+  - Info: `#0369a1` (`sky-700`) / `#f0f9ff` (`sky-50`)
 
-## Inputs
-- Text fields
-- Selects
-- Checkboxes/radios
-- Toggle switches
-- Sliders
-- Validation states
-- Helper text
+### Elevation & Radii
+- **Radii:** `6px` (`rounded-md`) inputs/buttons, `12px` (`rounded-xl`) cards/dialogs, `9999px` (`rounded-full`) badges/pills.
+- **Shadows:** `shadow-xs` subtle card elevation, `shadow-lg` modals/drawers.
+- **Z-index layers:** Base `0`, Sticky header/nav `20`, Drawer/overlay `40`, Modal/dialog `50`, Toast `60`.
 
-## Forms
-- Form layout and grouping
-- Field sets and legends
-- Form-level validation
-- Inline vs summary error display
-- Saving state (dirty checks, auto-save indicators)
-- Multi-step form progress
-- Form wizard patterns
+## Layout & Responsive Principles
+- **Desktop (`>= 1024px`):** Persistent collapsible sidebar (`240px` expanded / `72px` compact rail) + top header + fluid multi-column content grid.
+- **Tablet (`768px–1023px`):** Collapsible navigation drawer + 2-column content grid.
+- **Mobile (`375px` baseline):** Compact header + stacked single-column cards + persistent bottom navigation bar (`min-h-[44px]` touch targets) + slide-over drawer for secondary modules.
 
-## Cards
-- Container styling
-- Elevation
-- Padding
-- Action areas
-
-## Dialogs
-- Modal overlay
-- Size variants
-- Confirmation dialogs
-- Destructive action warnings
-- Keyboard dismissal
-
-## Dropdowns
-- Menu positioning
-- Search within dropdowns
-- Grouping
-- Empty states
-
-## Tabs
-- Horizontal vs vertical
-- Scrollable tabs
-- Badge counts
-
-## Badges
-- Status colors
-- Size variants
-- Interactive vs static
-
-## Navigation
-- Sidebar vs bottom bar
-- Active states
-- Collapsible sections
-- Badges for notifications
-
-## Notifications/Toasts
-- Positioning
-- Duration
-- Action buttons
-- Stacking behavior
-
-## Tables
-- Column alignment
-- Row actions
-- Selection states
-- Loading skeletons
-- Empty states
-
-## Command Interfaces
-- Command palette layout
-- Search results
-- Command categories
-- Keyboard shortcuts display
-
-## AI Message Components
-- Streaming text display
-- Tool call cards
-- Structured output rendering
-- Confidence indicators
-- Action buttons within AI responses
-- Copy/regenerate/feedback controls
-
-## AI-Generated Structured Content
-- Task cards from AI
-- Event creation forms
-- Mission breakdowns
-- Research summaries
-- File analysis results
-
-## Progress Indicators
-- Linear progress bars
-- Circular progress for goals
-- Step indicators for multi-step processes
-- Percentage displays
-- Milestone progress tracking
-- Completion rings for habits and learning
-
-## Loading/Skeleton States
-- Text skeletons
-- Card skeletons
-- Table skeletons
-- Inline loading spinners
-- Progress indicators
-
-## Empty States
-- Helpful empty illustrations/messages
-- Suggested next actions
-- Contextual guidance
-- Empty list states for all major modules
-- Empty search results
-- Empty notification states
-
-## Error States
-- Clear error messages
-- Recovery suggestions
-- Retry actions
-- Graceful degradation
-- Logged errors visible in audit where appropriate
-- Inline field errors
-- Form-level error summaries
-- Network error handling UI
-- Permission denied states
-
-## Success States
-- Confirmation feedback
-- Summary of completed actions
-- Link to related items
-- Option to undo where applicable
-- Success toasts
-- Achievement celebrations for goals/habits
-
-## Confirmation States
-- Explicit confirmation for consequential actions
-- Two-step confirmation for high-impact actions
-- Cancel and confirm button placement
-- Confirmation message clarity
-- Destructive action warnings
-- Undo/rollback confirmation
-
-## Approval UI
-- Approval queue list
-- Context panel for each approval
-- Approve/reject/simulate buttons
-- Approval history
-- Pending indicator badges
-- Approval chain visualization
-- Simulation mode indicators
-
-## Charts & Data Visualization
-- Bar charts for expenses and budgets
-- Line charts for trends
-- Pie/donut charts for categories
-- Progress rings for goals
-- Calendar heatmaps
-- Activity timelines
-- Minimalist, consistent chart styling
-- Responsive chart sizing
-
-## Voice Input
-- Voice recording UI
-- Audio waveform visualization
-- Listening state indicator
-- Voice-to-text feedback
-- Microphone permissions handling
-- Voice input fallback to text
-
-## Accessibility Requirements
-- Minimum touch target sizes
-- Color contrast ratios
-- Focus management
-- Screen reader announcements for AI streaming
-- Reduced motion support
-- Keyboard navigation for all interactive elements
-- Skip navigation links
-- ARIA live regions for dynamic content
-
-## Responsive Rules
-- Breakpoint definitions
-- Layout shifts
-- Navigation transformations
-- Typography scaling
-- Component behavior changes
-- Touch target sizing at each breakpoint
-- Orientation-specific layouts
-
-## Design Tokens
-DESIGN DECISION REQUIRED:
-- Colors: primary, secondary, semantic, neutral
-- Typography: families, sizes, weights, line heights
-- Spacing: base unit and scale
-- Shadows/elevation
-- Border radii
-- Motion/duration
-- Breakpoints
-- Z-index layers
-- Icon sizes and styles
-- Shadow/elevation values
-- Border radius values
-- Animation durations
+## Component & State Requirements
+- **Buttons:** Primary, secondary, ghost, destructive; disabled and loading states; `min-h-[44px]` on mobile touch targets.
+- **Inputs & Forms:** Labeled inputs, inline validation errors, dirty/saving indicators.
+- **Feedback & States:** Every screen implements `loading`, `empty`, `error` (with retry), `success`, `confirmation/approval` (two-step for destructive actions), and `privacy-sensitive` indicators.
+- **AI Message Components:** Streaming status indicator, structured `message.parts` rendering, tool call status badges, hosted-provider egress disclosure banner, and inline Tier-2 approval confirmation cards.
+- **Accessibility:** Semantic landmarks (`nav`, `main`, `header`), visible keyboard focus rings, `aria-label` on icon-only controls, `aria-live="polite"` for streaming updates, and WCAG AA contrast.

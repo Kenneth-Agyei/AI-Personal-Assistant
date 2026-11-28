@@ -1,7 +1,14 @@
 import { anthropic } from '@ai-sdk/anthropic';
 import { google } from '@ai-sdk/google';
 import { openai } from '@ai-sdk/openai';
-import { generateText, isStepCount, streamText, type LanguageModel, type ModelMessage, type ToolSet } from 'ai';
+import {
+  generateText,
+  isStepCount,
+  streamText,
+  type LanguageModel,
+  type ModelMessage,
+  type ToolSet,
+} from 'ai';
 import type { AssistantDatabase } from '@/db';
 import { hasActiveProviderConsent } from '@/core/security/consent';
 import { recordAuditEvent } from '@/core/security/audit';
@@ -9,13 +16,18 @@ import type { SupportedProvider } from './models';
 
 export class ProviderConsentError extends Error {
   constructor(public readonly provider: SupportedProvider) {
-    super(`Hosted AI provider '${provider}' requires explicit prompt-egress consent before sending prompts.`);
+    super(
+      `Hosted AI provider '${provider}' requires explicit prompt-egress consent before sending prompts.`,
+    );
     this.name = 'ProviderConsentError';
   }
 }
 
 export class ProviderConfigurationError extends Error {
-  constructor(public readonly provider: SupportedProvider, envVar: string) {
+  constructor(
+    public readonly provider: SupportedProvider,
+    envVar: string,
+  ) {
     super(`API key for provider '${provider}' is not configured (${envVar}).`);
     this.name = 'ProviderConfigurationError';
   }

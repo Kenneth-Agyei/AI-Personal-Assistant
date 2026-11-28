@@ -63,11 +63,7 @@ export async function POST(req: Request): Promise<Response> {
       return jsonError('Conversation not found', 'NOT_FOUND', 404);
     }
   } else {
-    const conv = createConversation(
-      db,
-      auth.user.id,
-      latestUserText.slice(0, 80) || 'New Chat',
-    );
+    const conv = createConversation(db, auth.user.id, latestUserText.slice(0, 80) || 'New Chat');
     conversationId = conv.id;
   }
 
