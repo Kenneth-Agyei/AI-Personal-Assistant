@@ -65,7 +65,7 @@ export default function RegisterPage() {
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
                 placeholder="Kenneth"
               />
             </div>
@@ -81,7 +81,7 @@ export default function RegisterPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
                 placeholder="you@example.com"
               />
             </div>
@@ -98,7 +98,7 @@ export default function RegisterPage() {
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"
                 placeholder="At least 8 characters"
               />
             </div>
@@ -108,9 +108,12 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <p className="mt-4 text-center text-sm text-slate-600">
+          <p className="mt-3 text-center text-sm text-slate-600">
             Already have an account?{' '}
-            <Link href="/login" className="font-medium text-indigo-600 hover:underline">
+            <Link
+              href="/login"
+              className="inline-flex min-h-[44px] items-center px-1 font-medium text-indigo-600 hover:underline"
+            >
               Sign in
             </Link>
           </p>
