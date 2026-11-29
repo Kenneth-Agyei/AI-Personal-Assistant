@@ -137,7 +137,7 @@ export function AppShell({
       {/* Desktop Sidebar */}
       <aside
         aria-label="Primary Navigation"
-        className={`hidden border-r border-slate-200 bg-white lg:flex lg:flex-col ${
+        className={`hidden border-r border-slate-200 bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col ${
           collapsed ? 'lg:w-[72px]' : 'lg:w-60'
         } transition-all`}
       >
@@ -172,7 +172,7 @@ export function AppShell({
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 p-2">
+        <nav className="flex-1 space-y-1 overflow-y-auto p-2">
           {allNav.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
@@ -180,6 +180,8 @@ export function AppShell({
               <Link
                 key={item.href}
                 href={item.href}
+                aria-label={item.label}
+                title={collapsed ? item.label : undefined}
                 className={`flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
                   active
                     ? 'bg-indigo-50 text-indigo-700'
@@ -208,6 +210,8 @@ export function AppShell({
           ) : null}
           <button
             type="button"
+            aria-label="Sign out"
+            title={collapsed ? 'Sign out' : undefined}
             onClick={handleLogout}
             className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
           >
@@ -219,14 +223,14 @@ export function AppShell({
 
       {/* Mobile Slide-Over Drawer */}
       {drawerOpen ? (
-        <div className="fixed inset-0 z-40 flex lg:hidden">
+        <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
             className="fixed inset-0 bg-slate-900/40"
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-50 flex w-72 max-w-[85vw] flex-col bg-white shadow-lg">
-            <div className="flex h-14 items-center justify-between border-b border-slate-200 px-4">
+          <div className="relative z-50 flex h-full w-72 max-w-[85vw] flex-col bg-white shadow-lg">
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-slate-200 px-4">
               <span className="font-semibold text-slate-900">Kenny AI</span>
               <button
                 type="button"
@@ -237,7 +241,7 @@ export function AppShell({
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="flex-1 space-y-1 p-3">
+            <nav className="flex-1 space-y-1 overflow-y-auto p-3">
               {allNav.map((item) => {
                 const Icon = item.icon;
                 const active = pathname === item.href;
@@ -304,13 +308,16 @@ export function AppShell({
                 <span>{pendingApprovals} pending</span>
               </Link>
             ) : null}
-            <Link
-              href="/assistant"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
-            >
-              <MessageSquare className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Ask Assistant</span>
-            </Link>
+            {pathname !== '/assistant' ? (
+              <Link
+                href="/assistant"
+                aria-label="Ask Assistant"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+              >
+                <MessageSquare className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Ask Assistant</span>
+              </Link>
+            ) : null}
           </div>
         </header>
 

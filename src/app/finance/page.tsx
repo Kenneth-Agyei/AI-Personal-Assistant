@@ -236,21 +236,30 @@ export default function FinancePage() {
             <form onSubmit={addTransaction} className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-3">
                 <select
+                  id="tx-kind"
+                  name="kind"
+                  aria-label="Transaction kind"
                   value={kind}
                   onChange={(e) => setKind(e.target.value as 'expense' | 'income')}
-                  className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 >
                   <option value="expense">Expense</option>
                   <option value="income">Income</option>
                 </select>
                 <input
+                  id="tx-category"
+                  name="category"
+                  aria-label="Transaction category"
                   required
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   placeholder="Category"
-                  className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
                 <input
+                  id="tx-amount"
+                  name="amountUsd"
+                  aria-label="Transaction amount in dollars"
                   required
                   type="number"
                   step="0.01"
@@ -258,28 +267,33 @@ export default function FinancePage() {
                   value={amountUsd}
                   onChange={(e) => setAmountUsd(e.target.value)}
                   placeholder="Amount ($)"
-                  className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <input
+                id="tx-description"
+                name="description"
+                aria-label="Transaction description"
                 required
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Description"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <Button type="submit">Add Entry</Button>
             </form>
             <form onSubmit={parseReceipt} className="mt-4 space-y-2 border-t border-slate-100 pt-3">
-              <p className="text-xs font-medium text-slate-600">
+              <label htmlFor="receipt-text" className="block text-xs font-medium text-slate-600">
                 Receipt Text Extractor (pre-fills fields above for review)
-              </p>
+              </label>
               <textarea
+                id="receipt-text"
+                name="receiptText"
                 rows={2}
                 value={receiptText}
                 onChange={(e) => setReceiptText(e.target.value)}
                 placeholder="Paste OCR / receipt text (e.g. Trader Market ... TOTAL $42.75)..."
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-xs"
               />
               <Button type="submit" size="sm" variant="secondary">
                 Extract Into Form
@@ -291,51 +305,66 @@ export default function FinancePage() {
             <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-slate-900">
               <Receipt className="h-4 w-4 text-indigo-600" /> Track Bill or Budget
             </h2>
-            <form onSubmit={addBudget} className="mb-4 flex gap-2">
+            <form onSubmit={addBudget} className="mb-4 flex flex-col gap-2 sm:flex-row">
               <input
+                id="budget-category"
+                name="budgetCategory"
+                aria-label="Budget category"
                 required
                 value={budgetCategory}
                 onChange={(e) => setBudgetCategory(e.target.value)}
                 placeholder="Budget category"
-                className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <input
+                id="budget-limit"
+                name="budgetLimitUsd"
+                aria-label="Monthly budget limit in dollars"
                 required
                 type="number"
                 step="0.01"
                 value={budgetLimitUsd}
                 onChange={(e) => setBudgetLimitUsd(e.target.value)}
                 placeholder="Monthly limit ($)"
-                className="w-36 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm sm:w-36"
               />
-              <Button type="submit" variant="secondary">
+              <Button type="submit" variant="secondary" className="shrink-0">
                 Set Budget
               </Button>
             </form>
 
             <form onSubmit={addBill} className="grid gap-2 sm:grid-cols-3">
               <input
+                id="bill-name"
+                name="billName"
+                aria-label="Bill name"
                 required
                 value={billName}
                 onChange={(e) => setBillName(e.target.value)}
                 placeholder="Bill name"
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <input
+                id="bill-amount"
+                name="billAmountUsd"
+                aria-label="Bill amount in dollars"
                 required
                 type="number"
                 step="0.01"
                 value={billAmountUsd}
                 onChange={(e) => setBillAmountUsd(e.target.value)}
                 placeholder="Amount ($)"
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <input
+                id="bill-due-date"
+                name="billDueDate"
+                aria-label="Bill due date"
                 required
                 type="date"
                 value={billDueDate}
                 onChange={(e) => setBillDueDate(e.target.value)}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <Button type="submit" className="sm:col-span-3">
                 Add Bill Reminder
@@ -394,24 +423,30 @@ export default function FinancePage() {
             <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-slate-900">
               <PiggyBank className="h-4 w-4 text-indigo-600" /> Savings Goals &amp; Ledger
             </h2>
-            <form onSubmit={addGoal} className="mb-4 flex gap-2">
+            <form onSubmit={addGoal} className="mb-4 flex flex-col gap-2 sm:flex-row">
               <input
+                id="savings-goal-name"
+                name="goalName"
+                aria-label="Savings goal name"
                 required
                 value={goalName}
                 onChange={(e) => setGoalName(e.target.value)}
                 placeholder="Savings goal"
-                className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <input
+                id="savings-goal-target"
+                name="goalTargetUsd"
+                aria-label="Savings target in dollars"
                 required
                 type="number"
                 step="0.01"
                 value={goalTargetUsd}
                 onChange={(e) => setGoalTargetUsd(e.target.value)}
                 placeholder="Target ($)"
-                className="w-32 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm sm:w-32"
               />
-              <Button type="submit" variant="secondary">
+              <Button type="submit" variant="secondary" className="shrink-0">
                 Add Goal
               </Button>
             </form>

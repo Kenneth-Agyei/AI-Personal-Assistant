@@ -173,6 +173,9 @@ export default function AutomationsPage() {
           <form onSubmit={createRule} className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <input
+                id="automation-name"
+                name="name"
+                aria-label="Rule name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -180,6 +183,9 @@ export default function AutomationsPage() {
                 className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <select
+                id="automation-trigger"
+                name="triggerType"
+                aria-label="Trigger type"
                 value={triggerType}
                 onChange={(e) => setTriggerType(e.target.value)}
                 className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
@@ -192,6 +198,9 @@ export default function AutomationsPage() {
               </select>
             </div>
             <input
+              id="automation-condition"
+              name="conditionSummary"
+              aria-label="Trigger condition summary"
               required
               value={conditionSummary}
               onChange={(e) => setConditionSummary(e.target.value)}
@@ -200,6 +209,9 @@ export default function AutomationsPage() {
             />
             <div className="grid gap-3 sm:grid-cols-2">
               <select
+                id="automation-tool"
+                name="actionTool"
+                aria-label="Action tool"
                 value={actionTool}
                 onChange={(e) => setActionTool(e.target.value)}
                 className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
@@ -211,6 +223,9 @@ export default function AutomationsPage() {
                 ))}
               </select>
               <input
+                id="automation-args"
+                name="actionArgsJson"
+                aria-label="Action JSON arguments"
                 value={actionArgsText}
                 onChange={(e) => setActionArgsText(e.target.value)}
                 placeholder='{"query":"weekly"}'

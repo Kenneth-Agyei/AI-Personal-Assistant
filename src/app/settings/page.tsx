@@ -208,9 +208,14 @@ export default function SettingsPage() {
             <h2 className="mb-3 text-base font-semibold text-slate-900">Profile</h2>
             <form onSubmit={saveProfile} className="space-y-3">
               <div>
-                <label className="block text-sm font-medium text-slate-800">Display Name</label>
+                <label htmlFor="profile-name" className="block text-sm font-medium text-slate-800">
+                  Display Name
+                </label>
                 <input
+                  id="profile-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
@@ -224,8 +229,12 @@ export default function SettingsPage() {
             <h2 className="mb-3 text-base font-semibold text-slate-900">AI Preferences</h2>
             <form onSubmit={saveModelConfig} className="space-y-3">
               <div>
-                <label className="block text-sm font-medium text-slate-800">Model</label>
+                <label htmlFor="ai-model" className="block text-sm font-medium text-slate-800">
+                  Model
+                </label>
                 <select
+                  id="ai-model"
+                  name="model"
                   value={`${provider}::${model}`}
                   onChange={(e) => {
                     const [p, m] = e.target.value.split('::');
@@ -242,10 +251,15 @@ export default function SettingsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-800">
+                <label
+                  htmlFor="ai-temperature"
+                  className="block text-sm font-medium text-slate-800"
+                >
                   Temperature ({temperature})
                 </label>
                 <input
+                  id="ai-temperature"
+                  name="temperature"
                   type="range"
                   min={0}
                   max={1.5}
@@ -275,7 +289,15 @@ export default function SettingsPage() {
                 className="flex items-center justify-between rounded-lg border border-slate-200 p-3"
               >
                 <div>
-                  <p className="font-medium capitalize text-slate-900">{c.provider}</p>
+                  <p className="font-medium text-slate-900">
+                    {c.provider === 'openai'
+                      ? 'OpenAI'
+                      : c.provider === 'anthropic'
+                        ? 'Anthropic'
+                        : c.provider === 'google'
+                          ? 'Google'
+                          : 'Ollama'}
+                  </p>
                   <Badge tone={c.consented ? 'success' : 'neutral'}>
                     {c.localOnly
                       ? 'Local Only (No Egress)'
@@ -303,7 +325,11 @@ export default function SettingsPage() {
             <h2 className="mb-3 text-base font-semibold text-slate-900">Change Password</h2>
             <form onSubmit={changePassword} className="space-y-3">
               <input
+                id="current-password"
+                name="currentPassword"
+                aria-label="Current password"
                 type="password"
+                autoComplete="current-password"
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
@@ -311,7 +337,11 @@ export default function SettingsPage() {
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <input
+                id="new-password"
+                name="newPassword"
+                aria-label="New password"
                 type="password"
+                autoComplete="new-password"
                 required
                 minLength={8}
                 value={newPassword}
@@ -340,6 +370,8 @@ export default function SettingsPage() {
                   <label className="inline-flex min-h-[40px] cursor-pointer items-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 hover:bg-slate-50">
                     Sync / Import JSON Snapshot
                     <input
+                      id="sync-snapshot-file"
+                      name="snapshotFile"
                       type="file"
                       accept=".json,application/json"
                       onChange={importSnapshotFile}
@@ -350,12 +382,17 @@ export default function SettingsPage() {
               </div>
 
               <form onSubmit={deleteAccount} className="border-t border-slate-200 pt-4">
-                <p className="mb-2 text-xs font-medium text-red-700">
+                <label
+                  htmlFor="delete-account-confirm"
+                  className="mb-2 block text-xs font-medium text-red-700"
+                >
                   Permanently delete your account and all stored data. Type{' '}
                   <code>DELETE MY ACCOUNT</code> to confirm:
-                </p>
+                </label>
                 <div className="flex gap-2">
                   <input
+                    id="delete-account-confirm"
+                    name="confirmPhrase"
                     type="text"
                     value={deletePhrase}
                     onChange={(e) => setDeletePhrase(e.target.value)}

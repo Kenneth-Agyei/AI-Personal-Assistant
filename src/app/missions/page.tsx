@@ -117,6 +117,9 @@ export default function MissionsPage() {
           </h2>
           <form onSubmit={createMission} className="space-y-3">
             <input
+              id="mission-title"
+              name="title"
+              aria-label="Mission title"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -124,6 +127,9 @@ export default function MissionsPage() {
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <textarea
+              id="mission-outcome"
+              name="outcome"
+              aria-label="Desired outcome and verification criteria"
               required
               rows={2}
               value={outcome}
@@ -196,12 +202,15 @@ export default function MissionsPage() {
                   ))}
                   <div className="flex gap-2 pt-2">
                     <input
+                      id={`milestone-input-${m.id}`}
+                      name={`milestone-${m.id}`}
+                      aria-label={`Add milestone for ${m.title}`}
                       value={milestoneInputs[m.id] ?? ''}
                       onChange={(e) =>
                         setMilestoneInputs((prev) => ({ ...prev, [m.id]: e.target.value }))
                       }
                       placeholder="Add milestone..."
-                      className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                      className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
                     />
                     <Button size="sm" variant="secondary" onClick={() => addMilestone(m.id)}>
                       Add Step

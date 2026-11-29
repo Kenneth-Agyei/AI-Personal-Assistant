@@ -91,6 +91,9 @@ export default function AgentsPage() {
           </h2>
           <form onSubmit={runAgent} className="flex flex-wrap gap-3">
             <select
+              id="agent-selector"
+              name="agentKey"
+              aria-label="Specialist agent"
               value={agentKey}
               onChange={(e) => setAgentKey(e.target.value)}
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
@@ -102,6 +105,9 @@ export default function AgentsPage() {
               ))}
             </select>
             <input
+              id="agent-goal"
+              name="goal"
+              aria-label="Goal or query for specialist briefing"
               required
               value={goal}
               onChange={(e) => setGoal(e.target.value)}

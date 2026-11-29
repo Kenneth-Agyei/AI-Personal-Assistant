@@ -253,6 +253,9 @@ export default function PeoplePage() {
             <form onSubmit={addPerson} className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
+                  id="person-name"
+                  name="name"
+                  aria-label="Contact full name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -260,12 +263,18 @@ export default function PeoplePage() {
                   className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
                 <input
+                  id="person-relationship"
+                  name="relationship"
+                  aria-label="Relationship"
                   value={relationship}
                   onChange={(e) => setRelationship(e.target.value)}
                   placeholder="Relationship (friend, colleague...)"
                   className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
                 <input
+                  id="person-email"
+                  name="email"
+                  aria-label="Contact email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -273,6 +282,9 @@ export default function PeoplePage() {
                   className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
                 <input
+                  id="person-phone"
+                  name="phone"
+                  aria-label="Contact phone or WhatsApp"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Phone / WhatsApp (optional)"
@@ -280,6 +292,9 @@ export default function PeoplePage() {
                 />
               </div>
               <input
+                id="person-birthday"
+                name="birthday"
+                aria-label="Contact birthday"
                 value={birthday}
                 onChange={(e) => setBirthday(e.target.value)}
                 placeholder="Birthday YYYY-MM-DD or MM-DD (optional)"
@@ -296,6 +311,9 @@ export default function PeoplePage() {
             <form onSubmit={createCustomDraft} className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <select
+                  id="draft-channel"
+                  name="channel"
+                  aria-label="Message channel"
                   value={channel}
                   onChange={(e) => setChannel(e.target.value as 'email' | 'whatsapp')}
                   className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
@@ -304,6 +322,9 @@ export default function PeoplePage() {
                   <option value="whatsapp">WhatsApp Draft</option>
                 </select>
                 <input
+                  id="draft-recipient"
+                  name="recipient"
+                  aria-label="Draft recipient"
                   required
                   value={recipient}
                   onChange={(e) => setRecipient(e.target.value)}
@@ -313,6 +334,9 @@ export default function PeoplePage() {
               </div>
               {channel === 'email' ? (
                 <input
+                  id="draft-subject"
+                  name="subject"
+                  aria-label="Email subject"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Subject"
@@ -320,6 +344,9 @@ export default function PeoplePage() {
                 />
               ) : null}
               <textarea
+                id="draft-body"
+                name="body"
+                aria-label="Draft message body"
                 required
                 rows={3}
                 value={body}

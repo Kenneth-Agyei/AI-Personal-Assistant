@@ -107,6 +107,9 @@ export default function DeveloperPage() {
           </h2>
           <form onSubmit={registerRepo} className="grid gap-3 sm:grid-cols-5">
             <input
+              id="repo-name"
+              name="repoName"
+              aria-label="Project name"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -114,6 +117,9 @@ export default function DeveloperPage() {
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
+              id="repo-local-path"
+              name="localPath"
+              aria-label="Local repository path"
               required
               value={localPath}
               onChange={(e) => setLocalPath(e.target.value)}
@@ -121,6 +127,9 @@ export default function DeveloperPage() {
               className="rounded-lg border border-slate-300 px-3 py-2 text-sm sm:col-span-2"
             />
             <input
+              id="repo-default-branch"
+              name="defaultBranch"
+              aria-label="Default branch"
               value={defaultBranch}
               onChange={(e) => setDefaultBranch(e.target.value)}
               placeholder="Branch (main)"

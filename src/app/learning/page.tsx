@@ -191,6 +191,9 @@ export default function LearningPage() {
             </h2>
             <form onSubmit={createPlan} className="space-y-3">
               <input
+                id="study-plan-title"
+                name="planTitle"
+                aria-label="Study plan title"
                 required
                 value={planTitle}
                 onChange={(e) => setPlanTitle(e.target.value)}
@@ -198,6 +201,9 @@ export default function LearningPage() {
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <input
+                id="study-plan-topic"
+                name="planTopic"
+                aria-label="Study plan topic"
                 required
                 value={planTopic}
                 onChange={(e) => setPlanTopic(e.target.value)}
@@ -224,6 +230,9 @@ export default function LearningPage() {
             </h2>
             <form onSubmit={createCard} className="space-y-3">
               <select
+                id="flashcard-plan"
+                name="planId"
+                aria-label="Associated study plan"
                 value={cardPlanId}
                 onChange={(e) => setCardPlanId(e.target.value)}
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
@@ -236,6 +245,9 @@ export default function LearningPage() {
                 ))}
               </select>
               <input
+                id="flashcard-front"
+                name="front"
+                aria-label="Flashcard question prompt"
                 required
                 value={front}
                 onChange={(e) => setFront(e.target.value)}
@@ -243,6 +255,9 @@ export default function LearningPage() {
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <textarea
+                id="flashcard-back"
+                name="back"
+                aria-label="Flashcard answer explanation"
                 required
                 rows={3}
                 value={back}
