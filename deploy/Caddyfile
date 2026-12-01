@@ -1,0 +1,16 @@
+# Caddy HTTPS reverse proxy for AI Personal Assistant (Kenny AI)
+# Replace {$APP_DOMAIN:localhost} with your domain name in production
+# (e.g. assistant.example.com) so Caddy provisions Let's Encrypt TLS automatically.
+
+{$APP_DOMAIN:localhost} {
+	encode gzip zstd
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	reverse_proxy assistant:3000
+}
